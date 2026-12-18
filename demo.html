@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>稲里ログ おためし</title>
+<style>
+  body{margin:0;background:#FFF8EC;color:#231815;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;padding:20px}
+  h1{font-size:22px;margin:0 0 4px}
+  p.s{font-size:14px;color:#6B5A4A;margin:0 0 16px;line-height:1.6}
+  .card{background:#fff;border:2px solid #F3DCB8;border-radius:16px;padding:16px;margin-bottom:14px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+  .pill{border:2px solid #9EC5EC;background:#DCECFA;color:#17608A;border-radius:999px;padding:8px 14px;font-size:16px;font-weight:700;cursor:pointer}
+  .pill.on{border-color:#F9A63A;background:#F9A63A;color:#231815}
+  .go{border:0;background:#F9A63A;color:#231815;font-size:17px;font-weight:700;border-radius:12px;padding:12px 18px;cursor:pointer}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th{background:#FFF1DC;text-align:left;padding:6px 8px}
+  td{padding:6px 8px;border-bottom:1px solid #F3DCB8}
+  .m{font-size:13px;color:#B8590C;margin:6px 0 0}
+</style>
+</head>
+<body>
+<h1>稲里ログ　おためし画面</h1>
+<p class="s">ここで、コードの入力・保存・記録のしくみを確かめられます。<br>送り先（スプレッドシート）をまだ設定していないあいだは、記録は端末の中に「未送信」として残るだけです。</p>
+
+<div class="card">
+  <b>① いまの状態</b>
+  <p class="s" id="st" style="margin:6px 0 0"></p>
+</div>
+
+<div class="card">
+  <b>② 練習をしたことにして、記録する</b>
+  <div class="pills" id="units"></div>
+  <button class="go" id="go" type="button">やった！（記録する）</button>
+  <p class="m" id="msg"></p>
+</div>
+
+<div class="card">
+  <b>③ 送る順番を待っている記録</b>
+  <table><thead><tr><th>コード</th><th>アプリ</th><th>範囲</th><th>点</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+
+<script src="inasato-log.js"></script>
+<script>
+  InasatoLog.init({ app: 'おためし' });
+  var units = ['1-100', '101-200', '201-300'], sel = units[0];
+  var box = document.getElementById('units');
+  units.forEach(function (u) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'pill' + (u === sel ? ' on' : ''); b.textContent = u;
+    b.onclick = function () { sel = u; [].forEach.call(box.children, function (c) { c.className = 'pill' + (c === b ? ' on' : ''); }); };
+    box.appendChild(b);
+  });
+  function show() {
+    var c = InasatoLog.getCode();
+    document.getElementById('st').textContent =
+      '端末：' + (InasatoLog.getMode() === 'class' ? '教室のタブレット（使うたびにコード）' : '自分の端末（コードを保存）') +
+      '　／　コード：' + (c || 'まだ入っていません');
+    var rows = document.getElementById('rows');
+    rows.innerHTML = '';
+    InasatoLog.pending().slice(-8).reverse().forEach(function (r) {
+      var tr = document.createElement('tr');
+      [r.code, r.app, r.unit, r.score + '/' + r.total].forEach(function (t) {
+        var td = document.createElement('td'); td.textContent = t; tr.appendChild(td);
+      });
+      rows.appendChild(tr);
+    });
+  }
+  document.getElementById('go').onclick = function () {
+    var s = 5 + Math.floor(Math.random() * 6);
+    InasatoLog.record({ unit: sel, score: s, total: 10, seconds: 60 + Math.floor(Math.random() * 120) });
+    document.getElementById('msg').textContent = '記録しました（' + s + '/10）';
+    setTimeout(show, 100);
+  };
+  InasatoLog.ready().then(show);
+  setInterval(show, 1500);
+  show();
+</script>
+</body>
+</html>
