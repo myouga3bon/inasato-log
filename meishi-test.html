@@ -1,0 +1,2510 @@
+<!DOCTYPE html><html class="th1"><head><meta charset=utf8>
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* ===== 範囲えらび（コンパクトなチップ） ===== */
+.range-chips{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:4px}
+.range-chips button{font:inherit;font-weight:900;font-size:13px;height:30px;padding:0;border-radius:9px;border:2px solid #9CCBF0;background:#DDF0FF;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.range-chips button.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.range-name{margin-top:8px;padding:8px 12px;border:3px solid var(--accent);border-radius:14px;background:#fff;font-weight:800;color:var(--ink);font-size:14px}
+.range-name small{font-weight:700;opacity:.7;margin-left:4px}
+.word-text.long{font-size:clamp(20px,6vw,28px)!important;line-height:1.35;}
+.read-word.long{font-size:22px!important}
+</style><title>わかわか英単語５級テスト</title>
+<meta name="claude:search" content="英単語帳の単語600語（001〜600番：名詞・代名詞・動詞・形容詞・副詞・前置詞・接続詞・疑問詞・熟語）と会話表現40の六択テスト。小学生向けのポップなオレンジの外観。章ボタンで範囲を選び、1・3・5セットはその章から3章分・5章分が選ばれる。10秒・7秒・5秒・フリーで解く。正解すると英語で発音。まちがえると止まって3回音読しよう。全問正解で果物が降る。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Klee+One:wght@400;600&family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap" rel="stylesheet">
+<script src="inasato-log.js"></script>
+<script>window.addEventListener("DOMContentLoaded",function(){if(window.InasatoLog){InasatoLog.init({app:"[テスト]わかわか英単語"});}});</script>
+</head><body>
+<style>
+  :root{
+    --bg:#FFF8EF;
+    --surface:#FFFFFF;
+    --surface-alt:#FBEEDD;
+    --ink:#3A322B;
+    --ink-soft:#8A7D6E;
+    --border:#EBD6BD;
+    --border-soft:#F3E4CF;
+    --accent:#F29A3C;
+    --accent-strong:#C9671A;
+    --accent-ink:#FFFFFF;
+    --accent-soft:#FFE9D0;
+    --success:#2FA76B;
+    --success-soft:#E1F5E9;
+    --success-ink:#12401F;
+    --danger:#E0403F;
+    --danger-soft:#FBDEDD;
+    --danger-ink:#5C1512;
+    --gold:#8A7D6E;
+    --gauge-fill:#F7C77E;
+    --shadow: 0 1px 2px rgba(90,65,40,.08), 0 10px 26px rgba(90,65,40,.12);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Klee One', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .shell{
+    max-width:640px;
+    margin:0 auto;
+    padding:20px 16px 40px;
+  }
+  header.app-header{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    margin-bottom:12px;
+  }
+  .app-header, #screen-setup{
+    font-family:'Kosugi Maru', 'Hiragino Maru Gothic ProN', sans-serif;
+  }
+  .eyebrow{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.14em;
+    color:var(--gold);
+    text-transform:uppercase;
+  }
+  h1.app-title{
+    font-weight:900;
+    font-size:clamp(24px,6vw,32px);
+    margin:0;
+    letter-spacing:.01em;
+    text-wrap:balance;
+    color:var(--accent-strong);
+  }
+  .app-sub{
+    margin:0;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  .brush-divider{
+    display:block;
+    width:100%;
+    height:8px;
+    margin:8px 0 14px;
+    color:var(--accent);
+    opacity:.6;
+  }
+
+  .card{
+    background:var(--surface);
+    border:1px solid var(--border-soft);
+    border-radius:18px;
+    padding:18px;
+    box-shadow:var(--shadow);
+  }
+  .card + .card{ margin-top:14px; }
+  .gauge-card{ padding:14px 16px; }
+
+  fieldset{ border:none; margin:0; padding:0; min-width:0; }
+  .field-block + .field-block{ margin-top:22px; }
+  legend, .field-label{
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:.06em;
+    color:var(--ink-soft);
+    padding:0 0 10px;
+    display:block;
+  }
+
+  .pill-group{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;
+    padding-bottom:4px;
+    margin:0 -2px;
+    padding-left:2px;
+    padding-right:2px;
+  }
+  .pill-group input{
+    position:absolute;
+    opacity:0;
+    width:1px;height:1px;
+    pointer-events:none;
+  }
+  .pill-group label{
+    flex:0 0 auto;
+    white-space:nowrap;
+    padding:8px 11px;
+    border:1px solid var(--border);
+    border-radius:999px;
+    cursor:pointer;
+    font-size:13px;
+    font-weight:500;
+    color:var(--ink-soft);
+    background:var(--surface-alt);
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+    user-select:none;
+  }
+  .pill-group input:checked + label{
+    background:var(--accent);
+    color:var(--accent-ink);
+    border-color:var(--accent);
+    font-weight:700;
+  }
+  .pill-group input:focus-visible + label{
+    outline:2px solid var(--accent-strong);
+    outline-offset:2px;
+  }
+
+  .custom-range-wrap{
+    margin-top:12px;
+  }
+  .custom-range-row{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    flex-wrap:wrap;
+    row-gap:10px;
+  }
+  .custom-range-row .custom-range-label{
+    font-size:13px;
+    color:var(--ink-soft);
+    font-weight:600;
+    flex:0 0 auto;
+  }
+  .custom-range-row select{
+    flex:1 1 auto;
+    min-width:0;
+    width:auto;
+  }
+  .custom-range-input{
+    flex:1 1 56px;
+    min-width:44px;
+    max-width:76px;
+    font:inherit;
+    font-size:16px;
+    text-align:center;
+    color:var(--ink);
+    background:var(--surface-alt);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:10px 6px;
+    font-variant-numeric:tabular-nums;
+    -moz-appearance:textfield;
+    appearance:textfield;
+  }
+  .custom-range-input::-webkit-outer-spin-button,
+  .custom-range-input::-webkit-inner-spin-button{
+    -webkit-appearance:none;
+    margin:0;
+  }
+  .custom-range-input:focus-visible{ outline:2px solid var(--accent-strong); outline-offset:2px; }
+  .custom-range-row .custom-range-sep{
+    flex:0 0 auto;
+    color:var(--ink-soft);
+  }
+  .btn-clear-custom{
+    flex:0 0 auto;
+    margin-left:auto;
+    font:inherit;
+    font-size:12.5px;
+    font-weight:700;
+    white-space:nowrap;
+    padding:7px 14px;
+    border-radius:999px;
+    border:1px solid var(--border);
+    background:var(--surface-alt);
+    color:var(--ink-soft);
+    cursor:pointer;
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .btn-clear-custom:hover{ border-color:var(--accent); color:var(--accent-strong); }
+  .btn-clear-custom:focus-visible{ outline:2px solid var(--accent-strong); outline-offset:2px; }
+  .custom-range-remember{
+    margin:8px 0 0;
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  .custom-range-remember[hidden]{ display:none; }
+
+  select{
+    width:100%;
+    font:inherit;
+    font-size:15px;
+    color:var(--ink);
+    background:var(--surface-alt);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:10px 12px;
+    appearance:none;
+    background-image:linear-gradient(45deg,transparent 50%,var(--ink-soft) 50%),linear-gradient(135deg,var(--ink-soft) 50%,transparent 50%);
+    background-position:calc(100% - 20px) center, calc(100% - 14px) center;
+    background-size:6px 6px, 6px 6px;
+    background-repeat:no-repeat;
+  }
+  select:disabled{ opacity:.6; }
+  select:focus-visible{ outline:2px solid var(--accent-strong); outline-offset:2px; }
+
+  .summary-line{
+    margin:12px 0 0;
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+  .summary-line strong{ color:var(--ink); font-weight:700; }
+  .cap-note{
+    margin:10px 0 0;
+    font-size:13px;
+    color:var(--gold);
+    background:var(--surface-alt);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:9px 12px;
+  }
+  .cap-note[hidden]{ display:none; }
+  .mode-hint{
+    margin:10px 0 0;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+
+  .gauge-card-title{ font-size:12.5px; font-weight:700; letter-spacing:.06em; color:var(--ink-soft); margin:0 0 4px; }
+  .gauge-card-sub{ font-size:11px; color:var(--ink-soft); margin:0 0 6px; }
+  .gauge-legend{ display:flex; gap:14px; font-size:10.5px; color:var(--ink-soft); margin-bottom:5px; }
+  .gauge-legend span{ display:inline-flex; align-items:center; gap:4px; }
+  .gauge-legend-dot{ width:8px; height:8px; border-radius:999px; display:inline-block; flex:0 0 auto; }
+  .gauge-legend-dot.c7{ background:var(--gauge-fill); }
+  .gauge-legend-dot.c3{ background:var(--gauge-fill); }
+  .gauge-list{ display:flex; flex-direction:column; gap:3px; }
+  .gauge-row{ display:flex; align-items:center; gap:6px; line-height:1.1; }
+  .gauge-range-label{ flex:0 0 72px; font-size:11px; font-weight:700; color:var(--ink-soft); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .gauge-pair{ flex:1 1 auto; display:flex; gap:10px; min-width:0; }
+  .gauge-item{ flex:1 1 0; display:flex; align-items:center; gap:6px; min-width:0; }
+  .gauge-item-label{ flex:0 0 auto; font-size:9.5px; font-weight:700; color:var(--ink-soft); }
+  .gauge-track{ flex:1 1 auto; height:5px; border-radius:999px; background:var(--surface-alt); overflow:hidden; min-width:20px; }
+  .gauge-fill{ height:100%; border-radius:999px; transition:width .25s ease; }
+  .gauge-fill-7{ background:var(--gauge-fill); }
+  .gauge-fill-3{ background:var(--gauge-fill); }
+  .gauge-item-count{ flex:0 0 auto; font-size:9px; color:var(--ink-soft); font-variant-numeric:tabular-nums; white-space:nowrap; min-width:34px; text-align:right; }
+
+  .btn{
+    font:inherit;
+    font-weight:700;
+    font-size:14.5px;
+    border-radius:12px;
+    border:1px solid transparent;
+    padding:12px 18px;
+    cursor:pointer;
+    transition:transform .1s ease, filter .15s ease, background .15s ease;
+  }
+  .btn:active{ transform:translateY(1px); }
+  .btn:focus-visible{ outline:2px solid var(--accent-strong); outline-offset:2px; }
+  .btn-primary{
+    background:var(--accent);
+    color:var(--accent-ink);
+    width:100%;
+    margin-top:16px;
+  }
+  .btn-primary:hover{ filter:brightness(1.06); }
+  .btn-secondary{
+    background:var(--surface-alt);
+    color:var(--ink);
+    border-color:var(--border);
+  }
+  .btn-secondary:hover{ filter:brightness(1.02); }
+  .btn-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:22px;
+  }
+  .btn-row .btn{ flex:1 1 200px; }
+
+  /* Quiz screen */
+  .quiz-topline{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .quiz-stats{
+    font-variant-numeric:tabular-nums;
+    display:flex;
+    gap:12px;
+  }
+  .quiz-stats .ok{ color:var(--success); font-weight:700; }
+  .quiz-stats .ng{ color:var(--danger); font-weight:700; }
+  .progress-track{
+    height:5px;
+    border-radius:999px;
+    background:var(--surface-alt);
+    overflow:hidden;
+    margin-bottom:8px;
+  }
+  .progress-fill{
+    height:100%;
+    background:var(--accent);
+    border-radius:999px;
+    transition:width .25s ease;
+  }
+  .timer-wrap{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:8px;
+  }
+  .timer-wrap[hidden]{ display:none; }
+  .timer-track{
+    flex:1;
+    height:8px;
+    border-radius:999px;
+    background:var(--surface-alt);
+    overflow:hidden;
+  }
+  .timer-fill{
+    height:100%;
+    width:100%;
+    background:var(--danger);
+    border-radius:999px;
+  }
+  .timer-num{
+    font-weight:800;
+    font-size:20px;
+    color:var(--danger);
+    min-width:22px;
+    text-align:center;
+    font-variant-numeric:tabular-nums;
+  }
+  .word-panel{
+    text-align:center;
+    padding:8px 4px 12px;
+    border-bottom:1px dashed var(--border);
+    margin-bottom:12px;
+  }
+  .word-no{
+    display:inline-block;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.06em;
+    color:var(--accent-strong);
+    background:var(--accent-soft);
+    border-radius:999px;
+    padding:3px 10px;
+    margin-bottom:6px;
+    font-variant-numeric:tabular-nums;
+  }
+  .word-prompt{
+    font-size:12px;
+    color:var(--ink-soft);
+    margin:0 0 4px;
+  }
+  .word-text{
+    font-weight:900;
+    font-size:clamp(24px,7vw,36px);
+    line-height:1.25;
+    margin:0;
+    text-wrap:balance;
+    color:var(--ink);
+  }
+  .options{
+    display:grid;
+    grid-template-columns:1fr;
+    grid-auto-flow:row;
+    gap:8px;
+  }
+  .choice-btn{
+    display:flex;
+    align-items:flex-start;
+    gap:8px;
+    width:100%;
+    text-align:left;
+    font:inherit;
+    font-size:14.5px;
+    line-height:1.5;
+    padding:11px 12px;
+    border-radius:10px;
+    border:1px solid var(--border);
+    background:var(--surface-alt);
+    color:var(--ink);
+    cursor:pointer;
+    transition:background .15s ease, border-color .15s ease, transform .1s ease;
+  }
+  .choice-btn:hover:not(:disabled){ border-color:var(--accent); }
+  .choice-btn:focus-visible{ outline:2px solid var(--accent-strong); outline-offset:2px; }
+  .choice-btn:active:not(:disabled){ transform:translateY(1px); }
+  .choice-btn:disabled{ cursor:default; }
+  .choice-num{
+    font-weight:700;
+    color:var(--accent-strong);
+    flex:0 0 auto;
+  }
+  .choice-text{
+    white-space:pre-line;
+  }
+  .choice-btn.is-correct{
+    background:var(--success-soft);
+    border-color:var(--success);
+    color:var(--success-ink);
+  }
+  .choice-btn.is-correct .choice-num{ color:var(--success); }
+  .choice-btn.is-wrong{
+    background:var(--danger-soft);
+    border-color:var(--danger);
+    color:var(--danger-ink);
+  }
+  .choice-btn.is-wrong .choice-num{ color:var(--danger); }
+
+  .answer-callout{
+    display:flex;
+    align-items:flex-start;
+    gap:8px;
+    margin-top:10px;
+    padding:9px 12px;
+    border-radius:10px;
+    background:var(--success-soft);
+    border:1px solid var(--success);
+    color:var(--success-ink);
+    font-size:13px;
+    line-height:1.5;
+  }
+  .answer-callout[hidden]{ display:none; }
+  .callout-label{
+    font-weight:800;
+    flex:0 0 auto;
+    white-space:nowrap;
+  }
+  .callout-num{
+    font-weight:800;
+    flex:0 0 auto;
+  }
+  .callout-text{ font-weight:600; white-space:pre-line; }
+
+  #nextBtn{ width:100%; margin-top:10px; }
+
+  /* Result screen */
+  .result-top{
+    display:flex;
+    align-items:center;
+    gap:22px;
+    flex-wrap:wrap;
+  }
+  .score-block{ text-align:left; }
+  .score-ring{
+    font-weight:900;
+    font-size:48px;
+    color:var(--accent-strong);
+    font-variant-numeric:tabular-nums;
+    line-height:1;
+  }
+  .score-ring .score-unit{ font-size:20px; font-weight:700; margin-left:2px; }
+  .score-caption{ font-size:12px; color:var(--ink-soft); margin-top:2px; }
+  .result-detail{ font-size:14px; color:var(--ink-soft); line-height:1.7; }
+  .result-detail strong{ color:var(--ink); font-variant-numeric:tabular-nums; }
+
+  .mistake-heading{
+    font-size:14px;
+    font-weight:700;
+    color:var(--ink);
+    margin:26px 0 12px;
+  }
+  .all-clear{
+    margin:22px 0 0;
+    padding:20px 16px;
+    border-radius:14px;
+    background:linear-gradient(135deg,var(--success-soft),var(--accent-soft));
+    color:var(--success-ink);
+    font-weight:700;
+    text-align:center;
+    font-size:16px;
+    animation:perfect-pop .5s ease;
+  }
+  @keyframes perfect-pop{
+    0%{ transform:scale(.9); opacity:0; }
+    60%{ transform:scale(1.03); opacity:1; }
+    100%{ transform:scale(1); }
+  }
+  .mistake-table-wrap{ overflow-x:auto; }
+  table.mistake-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px;
+  }
+  table.mistake-table th, table.mistake-table td{
+    text-align:left;
+    padding:10px 10px;
+    border-bottom:1px solid var(--border-soft);
+    vertical-align:top;
+  }
+  table.mistake-table th{
+    color:var(--ink-soft);
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:.04em;
+  }
+  table.mistake-table td.num{ font-variant-numeric:tabular-nums; color:var(--ink-soft); width:36px; }
+  table.mistake-table td.word{ font-weight:700; white-space:normal; min-width:88px; }
+  table.mistake-table td.meaning{ white-space:pre-line; }
+  table.mistake-table td.count{ text-align:right; color:var(--danger); font-weight:700; font-variant-numeric:tabular-nums; width:52px; white-space:nowrap; }
+
+  /* Confetti */
+  .confetti-layer{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:50;
+  }
+  .confetti-piece{
+    position:absolute;
+    top:-12px;
+    width:8px;
+    height:14px;
+    opacity:.9;
+    border-radius:2px;
+    animation:confetti-fall 2.2s ease-in forwards;
+  }
+  @keyframes confetti-fall{
+    to{ transform:translateY(112vh) rotate(360deg); opacity:.85; }
+  }
+
+  .sparkle-layer{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:51;
+  }
+  .sparkle-piece{
+    position:absolute;
+    opacity:0;
+    line-height:1;
+    animation:sparkle-pop 1.3s ease-out forwards;
+    filter:drop-shadow(0 0 4px rgba(255,255,255,.8));
+  }
+  @keyframes sparkle-pop{
+    0%{ transform:scale(0) rotate(0deg); opacity:0; }
+    30%{ transform:scale(1.25) rotate(18deg); opacity:1; }
+    60%{ transform:scale(0.95) rotate(-12deg); opacity:1; }
+    100%{ transform:scale(0.5) rotate(6deg); opacity:0; }
+  }
+
+  .mini-sparkle-layer{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:49;
+  }
+  .mini-sparkle-piece{
+    position:absolute;
+    opacity:0;
+    line-height:1;
+    animation:mini-sparkle-pop .7s ease-out forwards;
+    filter:drop-shadow(0 0 3px rgba(255,255,255,.75));
+  }
+  @keyframes mini-sparkle-pop{
+    0%{ transform:scale(0) rotate(0deg); opacity:0; }
+    35%{ transform:scale(1.15) rotate(14deg); opacity:1; }
+    100%{ transform:scale(0.55) rotate(-8deg); opacity:0; }
+  }
+
+  .report-link-row{
+    display:flex;
+    gap:8px;
+    margin-bottom:14px;
+  }
+  .report-link-row .btn-weak{
+    flex:1 1 0;
+    width:auto;
+  }
+  .report-link-row .btn-report{
+    flex:1 1 0;
+    text-align:center;
+  }
+  .btn-report{
+    font:inherit;
+    font-size:12.5px;
+    font-weight:700;
+    padding:7px 14px;
+    border-radius:999px;
+    border:1px solid var(--accent);
+    background:var(--accent-soft);
+    color:var(--accent-strong);
+    cursor:pointer;
+    transition:background .15s ease, color .15s ease;
+  }
+  .btn-report:hover{ background:var(--accent); color:var(--accent-ink); }
+  .btn-report:focus-visible{ outline:2px solid var(--accent-strong); outline-offset:2px; }
+
+  .report-title{
+    font-weight:900;
+    font-size:20px;
+    margin:0 0 2px;
+    color:var(--accent-strong);
+  }
+  .report-date{
+    font-weight:900;
+    font-size:clamp(26px,8vw,36px);
+    line-height:1.2;
+    color:var(--accent-strong);
+    margin:2px 0 12px;
+    letter-spacing:.01em;
+  }
+  .report-hint{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin:8px 0 0;
+    padding:8px 12px;
+    background:var(--surface-alt);
+    border-radius:10px;
+  }
+  .report-summary-grid{
+    display:flex;
+    gap:8px;
+    margin:16px 0 4px;
+  }
+  .report-stat{
+    flex:1;
+    background:var(--surface-alt);
+    border-radius:12px;
+    padding:12px 6px;
+    text-align:center;
+  }
+  .report-stat-num{
+    display:block;
+    font-weight:900;
+    font-size:20px;
+    color:var(--accent-strong);
+    font-variant-numeric:tabular-nums;
+  }
+  .report-stat-label{
+    display:block;
+    font-size:10.5px;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+  .report-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+    margin-top:10px;
+  }
+  .report-table th, .report-table td{
+    text-align:left;
+    padding:8px 6px;
+    border-bottom:1px solid var(--border-soft);
+  }
+  .report-table th{ color:var(--ink-soft); font-size:11px; font-weight:700; }
+  .report-score{ font-weight:800; color:var(--accent-strong); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .report-empty{
+    padding:22px 10px;
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:14px;
+  }
+
+  .weak-cta{ padding:14px; }
+  .btn-weak{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    background:linear-gradient(135deg,var(--gold),#9A8C7A);
+    color:#FFFFFF;
+    font:inherit;
+    font-weight:800;
+    font-size:14.5px;
+    border:none;
+    border-radius:12px;
+    padding:12px 16px;
+    cursor:pointer;
+    transition:filter .15s ease, transform .1s ease;
+  }
+  .btn-weak:hover{ filter:brightness(1.05); }
+  .btn-weak:active{ transform:translateY(1px); }
+  .btn-weak:focus-visible{ outline:2px solid var(--accent-strong); outline-offset:2px; }
+  .btn-weak .weak-count{
+    font-variant-numeric:tabular-nums;
+    background:rgba(255,255,255,.28);
+    border-radius:999px;
+    padding:2px 10px;
+    font-size:12.5px;
+  }
+  .weak-lead{
+    font-size:13px;
+    color:var(--ink-soft);
+    line-height:1.65;
+    margin:0 0 16px;
+  }
+  .weak-rank-table td.rank{ font-variant-numeric:tabular-nums; color:var(--ink-soft); width:30px; }
+  .weak-rank-table td.word{ font-weight:700; white-space:normal; min-width:72px; }
+  .weak-rank-table td.mastery{ text-align:right; color:var(--accent-strong); font-weight:700; font-variant-numeric:tabular-nums; width:48px; white-space:nowrap; }
+  .weak-empty{
+    padding:22px 14px;
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:13.5px;
+    line-height:1.7;
+    background:var(--surface-alt);
+    border-radius:12px;
+  }
+  .weak-graduate-note{
+    margin:14px 0 0;
+    padding:12px 14px;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--success-soft),var(--accent-soft));
+    color:var(--success-ink);
+    font-weight:700;
+    font-size:13.5px;
+    line-height:1.6;
+  }
+  .weak-graduate-note[hidden]{ display:none; }
+
+  [hidden]{ display:none !important; }
+
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+      transition-duration:.001ms !important;
+      animation-duration:.001ms !important;
+    }
+  }
+
+  @media (max-width:420px){
+    .card{ padding:20px; }
+    .shell{ padding:24px 14px 56px; }
+    table.mistake-table{ font-size:13px; }
+    table.mistake-table th, table.mistake-table td{ padding:8px 6px; }
+  }
+
+#wordText::after{content:' 🔊';font-size:.45em;vertical-align:middle;}
+/* ================= POP THEME (小学生向け) ================= */
+html.th1{--bg:#FFF3D6;--accent:#FF9500;--accent-strong:#E05A00;--accent-soft:#FFE2B3;--accent2:#12B5A0;--surface-alt:#FFF0D0;--ink:#4A2E12;--ink-soft:#8C6A45;--gold:#E05A00;--gauge-fill:#FFB84D;--emoji:'🍊';
+  --bgimg:radial-gradient(circle,rgba(255,149,0,.20) 2px,transparent 2.6px) 0 0/22px 22px;}
+html[class*="th"] body{background:var(--bgimg),var(--bg);background-attachment:fixed;font-family:'M PLUS Rounded 1c','Kosugi Maru',sans-serif;color:var(--ink);}
+html[class*="th"] .app-header,html[class*="th"] #screen-setup{font-family:'M PLUS Rounded 1c','Kosugi Maru',sans-serif;}
+.eyebrow{color:var(--accent-strong)!important;}
+h1.app-title{font-family:'Dela Gothic One','M PLUS Rounded 1c',sans-serif!important;font-weight:400!important;letter-spacing:.02em;color:var(--accent-strong)!important;text-shadow:2px 2px 0 #fff,4px 4px 0 var(--accent-soft);}
+h1.app-title::before{content:var(--emoji);margin-right:6px;}
+.brush-divider{color:var(--accent)!important;opacity:1!important;height:6px!important;}
+.card{border:3px solid var(--accent-strong)!important;border-radius:26px!important;box-shadow:0 6px 0 var(--accent-strong)!important;background:#fff!important;}
+.grp-tag{display:inline-block;background:var(--accent2);color:#fff;font-weight:900;font-size:12px;padding:2px 12px;border-radius:999px;margin:0 0 6px;letter-spacing:.06em;}
+.theme-row{display:flex;align-items:center;gap:8px;margin:0 0 10px;flex-wrap:wrap;}
+.theme-row .grp-tag{margin:0 4px 0 0;}
+.theme-chip{width:38px;height:38px;border-radius:50%;border:3px solid #fff;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15);padding:0;background:#fff;transition:transform .12s;}
+.theme-chip[data-t="1"]{background:#FFB84D}.theme-chip[data-t="2"]{background:#FF8FC0}.theme-chip[data-t="3"]{background:#6CC4FF}.theme-chip[data-t="4"]{background:#7ED68A}.theme-chip[data-t="5"]{background:#BC94FF}
+.theme-chip.on{transform:scale(1.18);outline:3px solid var(--accent-strong);outline-offset:1px;}
+/* unselected = light blue (not black) */
+.pill-group label{background:#DDF0FF!important;border:2px solid #9CCBF0!important;color:#2C6A9C!important;font-weight:800!important;font-size:14px!important;padding:9px 14px!important;box-shadow:0 3px 0 #9CCBF0;}
+.pill-group input:checked + label{background:var(--accent)!important;border-color:var(--accent-strong)!important;color:#fff!important;box-shadow:0 3px 0 var(--accent-strong);transform:translateY(-1px);}
+.btn{border-radius:18px!important;font-weight:900!important;}
+.btn-primary{background:var(--accent)!important;color:#fff!important;border:3px solid var(--accent-strong)!important;box-shadow:0 6px 0 var(--accent-strong);font-size:19px!important;padding:14px 18px!important;letter-spacing:.06em;}
+.btn-primary:active{transform:translateY(5px)!important;box-shadow:0 1px 0 var(--accent-strong);}
+.btn-secondary{background:var(--accent-soft)!important;border:3px solid var(--accent)!important;color:var(--accent-strong)!important;box-shadow:0 4px 0 var(--accent);}
+.btn-weak{flex:2 1 0!important;background:var(--accent2)!important;border:3px solid rgba(0,0,0,.18)!important;color:#fff!important;border-radius:18px!important;box-shadow:0 4px 0 rgba(0,0,0,.2)!important;font-weight:900!important;}
+.btn-report{flex:1 1 0!important;border-radius:18px!important;border:3px solid var(--accent)!important;background:var(--accent-soft)!important;color:var(--accent-strong)!important;font-weight:900!important;box-shadow:0 4px 0 var(--accent);}
+.weak-count{white-space:nowrap!important;}
+.gauge-card-title{color:var(--accent-strong)!important;font-weight:900!important;}
+.gauge-track{height:10px!important;background:var(--accent-soft)!important;border-radius:999px;}
+.gauge-fill-7{background:linear-gradient(90deg,var(--accent),var(--accent2))!important;}
+.gauge-fill-3{background:linear-gradient(90deg,var(--accent2),var(--accent))!important;}
+select#rangeSelect{border:3px solid var(--accent)!important;border-radius:16px!important;background:#fff!important;font-weight:800;color:var(--ink)!important;}
+.quiz-topline{font-weight:800;}
+.progress-track{height:14px!important;border:2px solid var(--accent)!important;background:#fff!important;}
+.progress-fill{background:repeating-linear-gradient(45deg,var(--accent) 0 10px,var(--accent2) 10px 20px)!important;}
+.timer-track{height:14px!important;border:2px solid var(--danger);background:#fff!important;}
+.timer-fill{background:repeating-linear-gradient(45deg,#FF5A5A 0 10px,#FFA94D 10px 20px)!important;}
+.timer-num{font-size:26px!important;font-weight:900!important;}
+.word-panel{background:var(--accent-soft);border:3px dashed var(--accent)!important;border-radius:22px;padding:14px 8px 16px!important;margin-bottom:14px!important;}
+.word-no{background:var(--accent)!important;color:#fff!important;font-weight:900!important;font-size:12px!important;}
+.word-prompt{color:var(--accent-strong)!important;font-weight:800;font-size:13px!important;}
+.word-text{cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:'M PLUS Rounded 1c',sans-serif!important;font-weight:900!important;font-size:clamp(34px,11vw,52px)!important;color:var(--accent-strong)!important;text-shadow:2px 2px 0 #fff;}
+.options{gap:10px!important;}
+.choice-btn{background:#E6F4FF!important;border:3px solid #9CCBF0!important;border-radius:20px!important;box-shadow:0 5px 0 #9CCBF0;font-weight:800;font-size:16px!important;padding:12px 14px!important;color:#1E4E78!important;align-items:center!important;}
+.choice-btn:hover:not(:disabled){border-color:var(--accent)!important;}
+.choice-btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #9CCBF0;}
+.choice-num{background:var(--accent);color:#fff!important;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 28px!important;}
+.choice-btn.is-correct{background:#D8F8E1!important;border-color:#2FB86B!important;box-shadow:0 5px 0 #2FB86B!important;color:#0E4D27!important;animation:pop-ok .45s ease;}
+.choice-btn.is-correct .choice-num{background:#2FB86B;}
+.choice-btn.is-wrong{background:#FFE0E0!important;border-color:#FF5A5A!important;box-shadow:0 5px 0 #FF5A5A!important;color:#6A1414!important;animation:shake .45s ease;}
+.choice-btn.is-wrong .choice-num{background:#FF5A5A;}
+.answer-callout{border:3px solid #2FB86B!important;border-radius:16px!important;background:#E6FAEC!important;font-weight:800;font-size:14px!important;}
+.score-ring{font-family:'Dela Gothic One',sans-serif!important;font-weight:400!important;font-size:60px!important;text-shadow:3px 3px 0 var(--accent-soft);}
+.all-clear{font-size:20px!important;border:3px solid var(--accent)!important;border-radius:22px!important;background:linear-gradient(135deg,#FFF3A6,#FFD2E8)!important;color:var(--accent-strong)!important;font-weight:900!important;}
+.result-cheer{margin:16px 0 0;padding:12px 14px;border-radius:18px;background:var(--accent-soft);border:3px solid var(--accent);color:var(--accent-strong);font-weight:900;text-align:center;font-size:17px;}
+@keyframes pop-ok{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+#screen-quiz .card.bounce{animation:pop-ok .4s ease;}
+#screen-quiz .card.shaky{animation:shake .45s ease;}
+.fb-sticker{position:fixed;left:50%;top:78px;z-index:9000;pointer-events:none;padding:8px 22px 10px;border-radius:999px;font-family:'Dela Gothic One','M PLUS Rounded 1c',sans-serif;font-size:24px;color:#fff;border:4px solid #fff;box-shadow:0 6px 0 rgba(0,0,0,.2);white-space:nowrap;animation:sticker .95s cubic-bezier(.2,1.4,.4,1) forwards;}
+.fb-sticker.ok{background:linear-gradient(135deg,#2FB86B,#7ED957);text-shadow:2px 2px 0 rgba(0,0,0,.18);}
+.fb-sticker.ng{background:linear-gradient(135deg,#FFA62B,#FF7A59);text-shadow:2px 2px 0 rgba(0,0,0,.18);}
+@keyframes sticker{0%{transform:translate(-50%,-50%) scale(.2) rotate(-12deg);opacity:0}25%{transform:translate(-50%,-50%) scale(1.2) rotate(-4deg);opacity:1}45%{transform:translate(-50%,-50%) scale(1) rotate(-4deg)}80%{transform:translate(-50%,-50%) scale(1) rotate(-4deg);opacity:1}100%{transform:translate(-50%,-70%) scale(.9) rotate(-4deg);opacity:0}}
+.burst-piece{position:fixed;z-index:8999;pointer-events:none;font-size:22px;animation:burst .8s ease-out forwards;}
+@keyframes burst{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.3) rotate(var(--rot));opacity:0}}
+.sakura-layer,.thunder-layer{position:fixed;inset:0;z-index:9500;pointer-events:none;overflow:hidden;}
+.petal{position:absolute;top:-30px;width:14px;height:11px;border-radius:150% 0 150% 0;animation:petal-fall linear forwards;}
+.petal-emoji{position:absolute;top:-30px;animation:petal-fall linear forwards;}
+@keyframes petal-fall{0%{transform:translate3d(0,0,0) rotate(0);opacity:1}25%{transform:translate3d(calc(var(--sw)*1),25vh,0) rotate(120deg)}50%{transform:translate3d(calc(var(--sw)*-.6),55vh,0) rotate(260deg)}75%{transform:translate3d(calc(var(--sw)*.8),85vh,0) rotate(380deg);opacity:1}100%{transform:translate3d(calc(var(--sw)*-.3),112vh,0) rotate(520deg);opacity:.9}}
+.flash{position:absolute;inset:0;background:#fffbd0;opacity:0;animation:flash 1.5s linear forwards;}
+@keyframes flash{0%{opacity:0}4%{opacity:.7}9%{opacity:0}30%{opacity:0}34%{opacity:.6}40%{opacity:0}58%{opacity:.5}64%{opacity:0}100%{opacity:0}}
+.bolt{position:absolute;top:-4vh;height:58vh;width:86px;opacity:0;filter:drop-shadow(0 0 10px #fff35c) drop-shadow(0 0 22px #ffd400);animation:bolt .9s linear forwards;transform-origin:top center;}
+@keyframes bolt{0%{opacity:0;transform:scaleY(.3)}8%{opacity:1;transform:scaleY(1)}18%{opacity:.15}28%{opacity:1}60%{opacity:.9}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.flash,.bolt{animation:none;opacity:0}}
+
+.options{display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:repeat(3,1fr)!important;grid-auto-flow:column!important;gap:10px 8px!important;}
+.choice-btn{font-size:14px!important;padding:10px 8px!important;gap:6px!important;min-width:0;line-height:1.35!important;}
+.choice-num{width:24px!important;height:24px!important;flex:0 0 24px!important;font-size:13px!important;}
+.choice-text{min-width:0;overflow-wrap:anywhere;}
+#screen-result .btn-row{flex-direction:row;flex-wrap:nowrap;gap:6px;}
+#screen-result .btn-row .btn{flex:1 1 0;min-width:0;width:auto;margin-top:0;font-size:clamp(11px,3.4vw,15px)!important;padding:13px 2px!important;white-space:nowrap;letter-spacing:0;overflow:hidden;}
+#screen-result .btn-weak-result{background:var(--accent2)!important;border-color:rgba(0,0,0,.18)!important;color:#fff!important;box-shadow:0 4px 0 rgba(0,0,0,.2)!important;}
+
+.qtop{display:flex;align-items:center;gap:8px;}
+.quiz-top-btn{font:inherit;font-weight:900;font-size:13px;padding:5px 12px;border-radius:999px;border:2px solid var(--accent);background:var(--accent-soft);color:var(--accent-strong);cursor:pointer;box-shadow:0 3px 0 var(--accent);}
+.quiz-top-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--accent);}
+.read-modal{position:fixed;inset:0;z-index:9800;background:rgba(60,30,0,.45);display:flex;align-items:center;justify-content:center;padding:20px;}
+.read-modal[hidden]{display:none!important;}
+.read-card{width:100%;max-width:360px;background:#fff;border:4px solid var(--accent-strong);border-radius:28px;box-shadow:0 8px 0 var(--accent-strong);padding:22px 18px 20px;text-align:center;animation:read-in .45s cubic-bezier(.2,1.4,.4,1);}
+@keyframes read-in{0%{transform:scale(.5) rotate(-4deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.read-title{margin:0 0 10px;font-family:'Dela Gothic One','M PLUS Rounded 1c',sans-serif;font-size:20px;color:var(--accent-strong);}
+.read-word{margin:0;font-size:44px;font-weight:900;color:var(--accent-strong);text-shadow:2px 2px 0 var(--accent-soft);line-height:1.2;}
+.read-mean{margin:6px 0 14px;font-size:16px;font-weight:800;color:var(--ink);white-space:pre-line;}
+.read-lines{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px;}
+.read-line{display:flex;align-items:baseline;justify-content:center;gap:10px;padding:6px 8px;border-radius:14px;background:var(--accent-soft);cursor:pointer;}
+.read-line .rw{font-size:26px;font-weight:900;color:var(--accent-strong);line-height:1.2;overflow-wrap:anywhere;}
+.read-line .rw.long{font-size:15px;}
+.read-line .rm{font-size:15px;font-weight:800;color:var(--ink);}
+.read-card .btn{width:100%;margin-top:10px!important;font-size:18px!important;}
+</style>
+
+<div class="shell">
+  <header class="app-header">
+    <span class="eyebrow">単語帳 001〜600 ＋ 会話表現40</span>
+    <h1 class="app-title">わかわか英単語５級テスト</h1>
+  </header>
+
+
+  <svg class="brush-divider" viewBox="0 0 600 10" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,5 L600,5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+
+  <!-- SETUP SCREEN -->
+  <section id="screen-setup">
+    <div class="card">
+      <div class="report-link-row">
+        <button type="button" class="btn-weak" id="weakCtaBtn">
+          <span>🎯 苦手単語トレーニング</span>
+          <span class="weak-count" id="weakCtaCount">0語</span>
+        </button>
+        <button type="button" class="btn-report" id="reportBtn">報告用</button>
+      </div>
+      <div class="field-block">
+        <fieldset>
+          <div class="pill-group" id="chunkGroup">
+            <input type="radio" name="chunk" id="chunk12" value="12" checked>
+            <label for="chunk12">1セット</label>
+            <input type="radio" name="chunk" id="chunk36" value="36">
+            <label for="chunk36">3セット</label>
+            <input type="radio" name="chunk" id="chunk60" value="60">
+            <label for="chunk60">5セット</label>
+            <input type="radio" name="chunk" id="chunkAll" value="all">
+            <label for="chunkAll">オール</label>
+            <input type="radio" name="chunk" id="chunkCustom" value="custom">
+            <label for="chunkCustom">カスタム</label>
+          </div>
+        </fieldset>
+        <select id="rangeSelect" aria-label="出題範囲の具体的な区間" style="display:none"></select>
+        <div id="rangeChips" class="range-chips"></div>
+        <div id="rangeName" class="range-name"></div>
+        <div class="custom-range-wrap" id="customRangeRow" hidden>
+          <div class="custom-range-row">
+            <label class="custom-range-label" for="customStart">開始</label>
+            <input type="number" id="customStart" class="custom-range-input" inputmode="numeric" pattern="[0-9]*" min="1" aria-label="開始番号">
+            <span class="custom-range-sep">〜</span>
+            <label class="custom-range-label" for="customEnd">終了</label>
+            <input type="number" id="customEnd" class="custom-range-input" inputmode="numeric" pattern="[0-9]*" min="1" aria-label="終了番号">
+            <button type="button" class="btn-clear-custom" id="customClearBtn">クリア</button>
+          </div>
+          <p class="custom-range-remember" id="customRangeRemember" hidden>※前回入力した番号を記憶しています</p>
+        </div>
+        <p class="summary-line" id="summaryText" hidden></p>
+      </div>
+
+      <div class="field-block">
+        <fieldset>
+          <div class="pill-group" id="countGroup">
+            <input type="radio" name="count" id="count10" value="10" checked>
+            <label for="count10">10問</label>
+            <input type="radio" name="count" id="count20" value="20">
+            <label for="count20">20問</label>
+            <input type="radio" name="count" id="count30" value="30">
+            <label for="count30">30問</label>
+            <input type="radio" name="count" id="count40" value="40">
+            <label for="count40">40問</label>
+          </div>
+        </fieldset>
+        <p class="cap-note" id="capNote" hidden></p>
+      </div>
+
+      <div class="field-block">
+        <fieldset>
+          <div class="pill-group" id="modeGroup">
+            <input type="radio" name="mode" id="modeTimed10" value="timed10" checked>
+            <label for="modeTimed10">10秒</label>
+            <input type="radio" name="mode" id="modeTimed7" value="timed7">
+            <label for="modeTimed7">7秒</label>
+            <input type="radio" name="mode" id="modeTimed5" value="timed5">
+            <label for="modeTimed5">5秒</label>
+            <input type="radio" name="mode" id="modeNormal" value="normal">
+            <label for="modeNormal">フリー</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="startBtn">スタート！</button>
+    </div>
+    <div class="card gauge-card">
+      <p class="gauge-card-title">60語ごとの仕上がり度</p>
+      <div class="gauge-legend">
+        <span><span class="gauge-legend-dot c7"></span>10秒クリア</span>
+        <span><span class="gauge-legend-dot c3"></span>5秒クリア</span>
+      </div>
+      <div class="gauge-list" id="gaugeList"></div>
+    </div>
+  </section>
+
+  <!-- QUIZ SCREEN -->
+  <section id="screen-quiz" hidden>
+    <div class="card">
+      <div class="quiz-topline">
+        <span class="qtop"><button type="button" class="quiz-top-btn" id="quizTopBtn">🏠 トップ</button><span id="qNumber">第1問</span></span>
+        <span class="quiz-stats"><span class="ok" id="okCount">正解 0</span><span class="ng" id="ngCount">不正解 0</span></span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressBar" style="width:0%"></div></div>
+      <div class="timer-wrap" id="timerWrap" hidden>
+        <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+        <span class="timer-num" id="timerNum">3</span>
+      </div>
+
+      <div class="word-panel">
+        <span class="word-no" id="wordNo">No.1</span>
+        <p class="word-prompt">この単語の意味を選んでください</p>
+        <p class="word-text" id="wordText">create</p>
+      </div>
+
+      <div class="options" id="optionsContainer"></div>
+      <div class="answer-callout" id="answerCallout" hidden>
+        <span class="callout-label">正解:</span>
+        <span class="callout-num" id="calloutNum">①</span>
+        <span class="callout-text" id="calloutText"></span>
+      </div>
+      <button type="button" class="btn btn-primary" id="nextBtn" hidden>次の問題へ</button>
+    </div>
+  </section>
+
+  <!-- RESULT SCREEN -->
+  <section id="screen-result" hidden>
+    <div class="card">
+      <div class="result-top">
+        <div class="score-block">
+          <div class="score-ring"><span id="scorePct">0</span><span class="score-unit">点</span></div>
+          <div class="score-caption">100点満点中</div>
+        </div>
+        <div class="result-detail" id="resultDetail"></div>
+      </div>
+
+      <p class="weak-graduate-note" id="weakGraduateNote" hidden></p>
+
+      <div id="mistakeArea"></div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="retryBtn">🔁 もう一度</button>
+        <button type="button" class="btn btn-secondary" id="backBtn">🏠 トップ</button>
+        <button type="button" class="btn btn-secondary btn-weak-result" id="resultWeakBtn">🎯 苦手トレ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPORT SCREEN -->
+  <section id="screen-report" hidden>
+    <div class="card">
+      <h2 class="report-title">今日の学習記録</h2>
+      <p class="report-date" id="reportDateLabel"></p>
+      <div id="reportSummary"></div>
+      <div id="reportList"></div>
+      <button type="button" class="btn btn-secondary" id="reportBackBtn" style="margin-top:18px;">設定に戻る</button>
+    </div>
+  </section>
+
+  <!-- WEAK WORDS SCREEN -->
+  <section id="screen-weak" hidden>
+    <div class="card">
+      <h2 class="report-title">苦手単語トレーニング</h2>
+      <div id="weakListArea"></div>
+
+      <div class="field-block" id="weakControls" style="margin-top:22px;">
+        <fieldset>
+          <div class="pill-group" id="weakSizeGroup">
+            <input type="radio" name="weakSize" id="weakSize30" value="30" checked>
+            <label for="weakSize30">30問</label>
+            <input type="radio" name="weakSize" id="weakSizeAll" value="all">
+            <label for="weakSizeAll">オール</label>
+          </div>
+        </fieldset>
+        <p class="summary-line" id="weakSizeSummary"></p>
+      </div>
+
+      <div class="field-block">
+        <fieldset>
+          <div class="pill-group" id="weakModeGroup">
+            <input type="radio" name="weakMode" id="weakModeTimed10" value="timed10" checked>
+            <label for="weakModeTimed10">10秒</label>
+            <input type="radio" name="weakMode" id="weakModeTimed7" value="timed7">
+            <label for="weakModeTimed7">7秒</label>
+            <input type="radio" name="weakMode" id="weakModeTimed5" value="timed5">
+            <label for="weakModeTimed5">5秒</label>
+            <input type="radio" name="weakMode" id="weakModeNormal" value="normal">
+            <label for="weakModeNormal">フリー</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="weakStartBtn" disabled>この苦手単語でトレーニングを始める</button>
+      <button type="button" class="btn btn-secondary" id="weakBackBtn" style="margin-top:10px;width:100%;">設定に戻る</button>
+
+      <div class="field-block" style="margin-top:22px;">
+        <p class="summary-line" style="margin:0 0 8px;">苦手単語データのバックアップ</p>
+        <div class="btn-row" style="margin-top:0;">
+          <button type="button" class="btn btn-secondary" id="weakExportBtn">📤 バックアップを保存</button>
+          <button type="button" class="btn btn-secondary" id="weakImportBtn">📥 バックアップを復元</button>
+        </div>
+        <input type="file" id="weakImportFile" accept="application/json" hidden>
+        <p class="summary-line" id="weakImportMsg" style="margin-top:8px;"></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="read-modal" id="readModal" hidden>
+  <div class="read-card">
+    <p class="read-title">まちがえたら<br>３回音読！</p>
+    <div class="read-lines" id="readLines"></div>
+    <button type="button" class="btn btn-primary" id="readDoneBtn">やったらタッチ！</button>
+  </div>
+</div>
+<script>
+const WORDS = [{"no": 1, "w": "house", "m": "[名] 家，住宅", "pos": ["名"]}, {"no": 2, "w": "home", "m": "[名] 家，家庭／家に［へ］", "pos": ["名", "副"]}, {"no": 3, "w": "room", "m": "[名] 部屋", "pos": ["名"]}, {"no": 4, "w": "pet", "m": "[名] ペット", "pos": ["名"]}, {"no": 5, "w": "bedroom", "m": "[名] 寝室", "pos": ["名"]}, {"no": 6, "w": "bathroom", "m": "[名] 浴室", "pos": ["名"]}, {"no": 7, "w": "living room", "m": "[名] 居間", "pos": ["名"]}, {"no": 8, "w": "dining room", "m": "[名] 食堂，ダイニングルーム", "pos": ["名"]}, {"no": 9, "w": "kitchen", "m": "[名] 台所", "pos": ["名"]}, {"no": 10, "w": "garden", "m": "[名] 庭", "pos": ["名"]}, {"no": 11, "w": "tree", "m": "[名] 木", "pos": ["名"]}, {"no": 12, "w": "flower", "m": "[名] 花", "pos": ["名"]}, {"no": 13, "w": "TV", "m": "[名] テレビ", "pos": ["名"]}, {"no": 14, "w": "show", "m": "[名] 番組，ショー", "pos": ["名"]}, {"no": 15, "w": "DVD", "m": "[名] DVD", "pos": ["名"]}, {"no": 16, "w": "wall", "m": "[名] 壁", "pos": ["名"]}, {"no": 17, "w": "sofa", "m": "[名] ソファー", "pos": ["名"]}, {"no": 18, "w": "calendar", "m": "[名] カレンダー", "pos": ["名"]}, {"no": 19, "w": "door", "m": "[名] ドア，戸", "pos": ["名"]}, {"no": 20, "w": "phone", "m": "[名] 電話", "pos": ["名"]}, {"no": 21, "w": "table", "m": "[名] テーブル", "pos": ["名"]}, {"no": 22, "w": "chair", "m": "[名] いす", "pos": ["名"]}, {"no": 23, "w": "newspaper", "m": "[名] 新聞", "pos": ["名"]}, {"no": 24, "w": "floor", "m": "[名] 床，階", "pos": ["名"]}, {"no": 25, "w": "window", "m": "[名] 窓", "pos": ["名"]}, {"no": 26, "w": "radio", "m": "[名] ラジオ", "pos": ["名"]}, {"no": 27, "w": "e-mail", "m": "[名] Eメール，電子メール", "pos": ["名"]}, {"no": 28, "w": "computer", "m": "[名] コンピューター", "pos": ["名"]}, {"no": 29, "w": "comic book", "m": "[名] 漫画本", "pos": ["名"]}, {"no": 30, "w": "diary", "m": "[名] 日記", "pos": ["名"]}, {"no": 31, "w": "desk", "m": "[名] 机", "pos": ["名"]}, {"no": 32, "w": "backpack", "m": "[名] バックパック，リュックサック", "pos": ["名"]}, {"no": 33, "w": "bed", "m": "[名] ベッド", "pos": ["名"]}, {"no": 34, "w": "basket", "m": "[名] かご", "pos": ["名"]}, {"no": 35, "w": "magazine", "m": "[名] 雑誌", "pos": ["名"]}, {"no": 36, "w": "clock", "m": "[名] （身につけない）時計", "pos": ["名"]}, {"no": 37, "w": "CD", "m": "[名] CD", "pos": ["名"]}, {"no": 38, "w": "postcard", "m": "[名] はがき，絵はがき", "pos": ["名"]}, {"no": 39, "w": "letter", "m": "[名] 手紙", "pos": ["名"]}, {"no": 40, "w": "album", "m": "[名] アルバム", "pos": ["名"]}, {"no": 41, "w": "dictionary", "m": "[名] 辞書", "pos": ["名"]}, {"no": 42, "w": "book", "m": "[名] 本", "pos": ["名"]}, {"no": 43, "w": "story", "m": "[名] 物語，話", "pos": ["名"]}, {"no": 44, "w": "towel", "m": "[名] タオル", "pos": ["名"]}, {"no": 45, "w": "notebook", "m": "[名] ノート", "pos": ["名"]}, {"no": 46, "w": "pen", "m": "[名] ペン", "pos": ["名"]}, {"no": 47, "w": "pencil", "m": "[名] えんぴつ", "pos": ["名"]}, {"no": 48, "w": "eraser", "m": "[名] 消しゴム", "pos": ["名"]}, {"no": 49, "w": "tower", "m": "[名] タワー，塔", "pos": ["名"]}, {"no": 50, "w": "restaurant", "m": "[名] レストラン", "pos": ["名"]}, {"no": 51, "w": "library", "m": "[名] 図書館，図書室", "pos": ["名"]}, {"no": 52, "w": "post office", "m": "[名] 郵便局", "pos": ["名"]}, {"no": 53, "w": "bank", "m": "[名] 銀行", "pos": ["名"]}, {"no": 54, "w": "hospital", "m": "[名] 病院", "pos": ["名"]}, {"no": 55, "w": "building", "m": "[名] 建物，ビル", "pos": ["名"]}, {"no": 56, "w": "bench", "m": "[名] ベンチ", "pos": ["名"]}, {"no": 57, "w": "park", "m": "[名] 公園", "pos": ["名"]}, {"no": 58, "w": "pool", "m": "[名] プール", "pos": ["名"]}, {"no": 59, "w": "station", "m": "[名] 駅", "pos": ["名"]}, {"no": 60, "w": "train", "m": "[名] 電車，列車", "pos": ["名"]}, {"no": 61, "w": "store", "m": "[名] 店", "pos": ["名"]}, {"no": 62, "w": "shop", "m": "[名] 店", "pos": ["名"]}, {"no": 63, "w": "department store", "m": "[名] デパート，百貨店", "pos": ["名"]}, {"no": 64, "w": "bookstore", "m": "[名] 書店", "pos": ["名"]}, {"no": 65, "w": "supermarket", "m": "[名] スーパーマーケット", "pos": ["名"]}, {"no": 66, "w": "museum", "m": "[名] 博物館，美術館", "pos": ["名"]}, {"no": 67, "w": "movie", "m": "[名] 映画", "pos": ["名"]}, {"no": 68, "w": "zoo", "m": "[名] 動物園", "pos": ["名"]}, {"no": 69, "w": "street", "m": "[名] 通り，道路", "pos": ["名"]}, {"no": 70, "w": "car", "m": "[名] 車", "pos": ["名"]}, {"no": 71, "w": "taxi", "m": "[名] タクシー", "pos": ["名"]}, {"no": 72, "w": "bike", "m": "[名] 自転車", "pos": ["名"]}, {"no": 73, "w": "ship", "m": "[名] 船", "pos": ["名"]}, {"no": 74, "w": "plane", "m": "[名] 飛行機", "pos": ["名"]}, {"no": 75, "w": "fishing", "m": "[名] 魚釣り", "pos": ["名"]}, {"no": 76, "w": "beach", "m": "[名] 浜辺，海辺", "pos": ["名"]}, {"no": 77, "w": "sea", "m": "[名] 海", "pos": ["名"]}, {"no": 78, "w": "people", "m": "[名] 人々", "pos": ["名"]}, {"no": 79, "w": "concert", "m": "[名] コンサート", "pos": ["名"]}, {"no": 80, "w": "bus", "m": "[名] バス", "pos": ["名"]}, {"no": 81, "w": "mountain", "m": "[名] 山", "pos": ["名"]}, {"no": 82, "w": "bridge", "m": "[名] 橋", "pos": ["名"]}, {"no": 83, "w": "river", "m": "[名] 川", "pos": ["名"]}, {"no": 84, "w": "airport", "m": "[名] 空港", "pos": ["名"]}, {"no": 85, "w": "family", "m": "[名] 家族", "pos": ["名"]}, {"no": 86, "w": "grandfather", "m": "[名] 祖父", "pos": ["名"]}, {"no": 87, "w": "grandmother", "m": "[名] 祖母", "pos": ["名"]}, {"no": 88, "w": "grandpa", "m": "[名] おじいちゃん", "pos": ["名"]}, {"no": 89, "w": "grandma", "m": "[名] おばあちゃん", "pos": ["名"]}, {"no": 90, "w": "mother", "m": "[名] 母", "pos": ["名"]}, {"no": 91, "w": "father", "m": "[名] 父", "pos": ["名"]}, {"no": 92, "w": "mom", "m": "[名] お母さん", "pos": ["名"]}, {"no": 93, "w": "dad", "m": "[名] お父さん", "pos": ["名"]}, {"no": 94, "w": "children", "m": "[名] 子ども（child）の複数形", "pos": ["名"]}, {"no": 95, "w": "son", "m": "[名] 息子", "pos": ["名"]}, {"no": 96, "w": "daughter", "m": "[名] 娘", "pos": ["名"]}, {"no": 97, "w": "Mr.", "m": "[名] （男性の姓名の前につけて）～さん，～氏", "pos": ["名"]}, {"no": 98, "w": "Ms.", "m": "[名] （女性の姓名の前につけて）～さん", "pos": ["名"]}, {"no": 99, "w": "Mrs.", "m": "[名] （結婚している女性の姓名の前につけて）～さん，～夫人", "pos": ["名"]}, {"no": 100, "w": "man", "m": "[名] 男性", "pos": ["名"]}, {"no": 101, "w": "woman", "m": "[名] 女性", "pos": ["名"]}, {"no": 102, "w": "lady", "m": "[名] ご婦人，女のかた", "pos": ["名"]}, {"no": 103, "w": "boy", "m": "[名] 男の子，少年", "pos": ["名"]}, {"no": 104, "w": "brother", "m": "[名] 兄，弟", "pos": ["名"]}, {"no": 105, "w": "uncle", "m": "[名] おじ", "pos": ["名"]}, {"no": 106, "w": "aunt", "m": "[名] おば", "pos": ["名"]}, {"no": 107, "w": "girl", "m": "[名] 女の子，少女", "pos": ["名"]}, {"no": 108, "w": "sister", "m": "[名] 姉，妹", "pos": ["名"]}, {"no": 109, "w": "job", "m": "[名] 仕事", "pos": ["名"]}, {"no": 110, "w": "doctor", "m": "[名] 医者", "pos": ["名"]}, {"no": 111, "w": "singer", "m": "[名] 歌手", "pos": ["名"]}, {"no": 112, "w": "pilot", "m": "[名] パイロット", "pos": ["名"]}, {"no": 113, "w": "dancer", "m": "[名] ダンサー", "pos": ["名"]}, {"no": 114, "w": "nurse", "m": "[名] 看護師", "pos": ["名"]}, {"no": 115, "w": "driver", "m": "[名] 運転手", "pos": ["名"]}, {"no": 116, "w": "police officer", "m": "[名] 警察官", "pos": ["名"]}, {"no": 117, "w": "pianist", "m": "[名] ピアニスト", "pos": ["名"]}, {"no": 118, "w": "swimmer", "m": "[名] 水泳選手", "pos": ["名"]}, {"no": 119, "w": "firefighter", "m": "[名] 消防士", "pos": ["名"]}, {"no": 120, "w": "waiter", "m": "[名] ウェイター，（男性の）給仕", "pos": ["名"]}, {"no": 121, "w": "food", "m": "[名] 食べ物，食品", "pos": ["名"]}, {"no": 122, "w": "breakfast", "m": "[名] 朝食", "pos": ["名"]}, {"no": 123, "w": "bread", "m": "[名] パン", "pos": ["名"]}, {"no": 124, "w": "jam", "m": "[名] ジャム", "pos": ["名"]}, {"no": 125, "w": "toast", "m": "[名] トースト", "pos": ["名"]}, {"no": 126, "w": "egg", "m": "[名] たまご", "pos": ["名"]}, {"no": 127, "w": "lunch", "m": "[名] 昼食", "pos": ["名"]}, {"no": 128, "w": "curry", "m": "[名] カレー", "pos": ["名"]}, {"no": 129, "w": "dinner", "m": "[名] 夕食", "pos": ["名"]}, {"no": 130, "w": "rice", "m": "[名] 米，ごはん", "pos": ["名"]}, {"no": 131, "w": "salad", "m": "[名] サラダ", "pos": ["名"]}, {"no": 132, "w": "meat", "m": "[名] 肉", "pos": ["名"]}, {"no": 133, "w": "fruit", "m": "[名] 果物", "pos": ["名"]}, {"no": 134, "w": "strawberry", "m": "[名] イチゴ", "pos": ["名"]}, {"no": 135, "w": "grape", "m": "[名] （ふつう grapes で）ブドウ", "pos": ["名"]}, {"no": 136, "w": "apple", "m": "[名] リンゴ", "pos": ["名"]}, {"no": 137, "w": "banana", "m": "[名] バナナ", "pos": ["名"]}, {"no": 138, "w": "vegetable", "m": "[名] （ふつう vegetables で）野菜", "pos": ["名"]}, {"no": 139, "w": "cucumber", "m": "[名] キュウリ", "pos": ["名"]}, {"no": 140, "w": "tomato", "m": "[名] トマト", "pos": ["名"]}, {"no": 141, "w": "carrot", "m": "[名] ニンジン", "pos": ["名"]}, {"no": 142, "w": "pumpkin", "m": "[名] カボチャ", "pos": ["名"]}, {"no": 143, "w": "potato", "m": "[名] ジャガイモ", "pos": ["名"]}, {"no": 144, "w": "shopping", "m": "[名] 買い物", "pos": ["名"]}, {"no": 145, "w": "sandwich", "m": "[名] サンドイッチ", "pos": ["名"]}, {"no": 146, "w": "pizza", "m": "[名] ピザ", "pos": ["名"]}, {"no": 147, "w": "hamburger", "m": "[名] ハンバーガー", "pos": ["名"]}, {"no": 148, "w": "soup", "m": "[名] スープ", "pos": ["名"]}, {"no": 149, "w": "juice", "m": "[名] ジュース", "pos": ["名"]}, {"no": 150, "w": "tea", "m": "[名] 茶，紅茶", "pos": ["名"]}, {"no": 151, "w": "coffee", "m": "[名] コーヒー", "pos": ["名"]}, {"no": 152, "w": "water", "m": "[名] 水", "pos": ["名"]}, {"no": 153, "w": "milk", "m": "[名] 牛乳，ミルク", "pos": ["名"]}, {"no": 154, "w": "dessert", "m": "[名] デザート", "pos": ["名"]}, {"no": 155, "w": "pie", "m": "[名] パイ", "pos": ["名"]}, {"no": 156, "w": "ice cream", "m": "[名] アイスクリーム", "pos": ["名"]}, {"no": 157, "w": "birthday", "m": "[名] 誕生日", "pos": ["名"]}, {"no": 158, "w": "party", "m": "[名] パーティー", "pos": ["名"]}, {"no": 159, "w": "song", "m": "[名] 歌", "pos": ["名"]}, {"no": 160, "w": "hat", "m": "[名] （縁のある）帽子", "pos": ["名"]}, {"no": 161, "w": "present", "m": "[名] プレゼント", "pos": ["名"]}, {"no": 162, "w": "camera", "m": "[名] カメラ", "pos": ["名"]}, {"no": 163, "w": "candy", "m": "[名] あめ", "pos": ["名"]}, {"no": 164, "w": "doughnut", "m": "[名] ドーナツ", "pos": ["名"]}, {"no": 165, "w": "cake", "m": "[名] ケーキ", "pos": ["名"]}, {"no": 166, "w": "box", "m": "[名] 箱", "pos": ["名"]}, {"no": 167, "w": "chocolate", "m": "[名] チョコレート", "pos": ["名"]}, {"no": 168, "w": "cookie", "m": "[名] クッキー", "pos": ["名"]}, {"no": 169, "w": "piano", "m": "[名] ピアノ", "pos": ["名"]}, {"no": 170, "w": "flute", "m": "[名] フルート", "pos": ["名"]}, {"no": 171, "w": "guitar", "m": "[名] ギター", "pos": ["名"]}, {"no": 172, "w": "violin", "m": "[名] バイオリン", "pos": ["名"]}, {"no": 173, "w": "glass", "m": "[名] コップ，グラス", "pos": ["名"]}, {"no": 174, "w": "cup", "m": "[名] カップ", "pos": ["名"]}, {"no": 175, "w": "fork", "m": "[名] フォーク", "pos": ["名"]}, {"no": 176, "w": "knife", "m": "[名] ナイフ", "pos": ["名"]}, {"no": 177, "w": "chopstick", "m": "[名] （ふつう chopsticks で）はし", "pos": ["名"]}, {"no": 178, "w": "spoon", "m": "[名] スプーン", "pos": ["名"]}, {"no": 179, "w": "plate", "m": "[名] （浅い）皿", "pos": ["名"]}, {"no": 180, "w": "dish", "m": "[名] 皿，料理", "pos": ["名"]}, {"no": 181, "w": "school", "m": "[名] 学校", "pos": ["名"]}, {"no": 182, "w": "classroom", "m": "[名] 教室", "pos": ["名"]}, {"no": 183, "w": "teacher", "m": "[名] 先生，教師", "pos": ["名"]}, {"no": 184, "w": "student", "m": "[名] 学生，生徒", "pos": ["名"]}, {"no": 185, "w": "textbook", "m": "[名] 教科書", "pos": ["名"]}, {"no": 186, "w": "blackboard", "m": "[名] 黒板", "pos": ["名"]}, {"no": 187, "w": "name", "m": "[名] 名前", "pos": ["名"]}, {"no": 188, "w": "gym", "m": "[名] 体育館", "pos": ["名"]}, {"no": 189, "w": "friend", "m": "[名] 友達", "pos": ["名"]}, {"no": 190, "w": "club", "m": "[名] クラブ，部", "pos": ["名"]}, {"no": 191, "w": "team", "m": "[名] チーム", "pos": ["名"]}, {"no": 192, "w": "ground", "m": "[名] グラウンド，地面", "pos": ["名"]}, {"no": 193, "w": "subject", "m": "[名] （学校の）教科，科目", "pos": ["名"]}, {"no": 194, "w": "math", "m": "[名] 数学，算数", "pos": ["名"]}, {"no": 195, "w": "science", "m": "[名] 理科，科学", "pos": ["名"]}, {"no": 196, "w": "art", "m": "[名] 美術，芸術", "pos": ["名"]}, {"no": 197, "w": "music", "m": "[名] 音楽", "pos": ["名"]}, {"no": 198, "w": "history", "m": "[名] 歴史", "pos": ["名"]}, {"no": 199, "w": "P.E.", "m": "[名] 体育", "pos": ["名"]}, {"no": 200, "w": "idea", "m": "[名] 考え", "pos": ["名"]}, {"no": 201, "w": "pencil case", "m": "[名] 筆箱", "pos": ["名"]}, {"no": 202, "w": "score", "m": "[名] 得点，スコア", "pos": ["名"]}, {"no": 203, "w": "test", "m": "[名] テスト", "pos": ["名"]}, {"no": 204, "w": "page", "m": "[名] ページ", "pos": ["名"]}, {"no": 205, "w": "head", "m": "[名] 頭（首から上の部分）", "pos": ["名"]}, {"no": 206, "w": "hair", "m": "[名] 髪の毛，毛", "pos": ["名"]}, {"no": 207, "w": "face", "m": "[名] 顔", "pos": ["名"]}, {"no": 208, "w": "ear", "m": "[名] 耳", "pos": ["名"]}, {"no": 209, "w": "mouth", "m": "[名] 口", "pos": ["名"]}, {"no": 210, "w": "tooth", "m": "[名] 歯", "pos": ["名"]}, {"no": 211, "w": "shoulder", "m": "[名] 肩", "pos": ["名"]}, {"no": 212, "w": "arm", "m": "[名] 腕", "pos": ["名"]}, {"no": 213, "w": "hand", "m": "[名] 手", "pos": ["名"]}, {"no": 214, "w": "finger", "m": "[名] （手の）指", "pos": ["名"]}, {"no": 215, "w": "leg", "m": "[名] 脚（もものつけ根から足首まで）", "pos": ["名"]}, {"no": 216, "w": "foot", "m": "[名] 足（足首から下の部分）", "pos": ["名"]}, {"no": 217, "w": "jacket", "m": "[名] ジャケット，（腰までの）上着", "pos": ["名"]}, {"no": 218, "w": "glove", "m": "[名] （ふつう gloves で）手袋，グローブ", "pos": ["名"]}, {"no": 219, "w": "coat", "m": "[名] コート", "pos": ["名"]}, {"no": 220, "w": "cap", "m": "[名] （縁のない）帽子", "pos": ["名"]}, {"no": 221, "w": "bag", "m": "[名] かばん，バッグ", "pos": ["名"]}, {"no": 222, "w": "T-shirt", "m": "[名] Tシャツ", "pos": ["名"]}, {"no": 223, "w": "skirt", "m": "[名] スカート", "pos": ["名"]}, {"no": 224, "w": "watch", "m": "[名] 腕時計", "pos": ["名"]}, {"no": 225, "w": "shirt", "m": "[名] シャツ", "pos": ["名"]}, {"no": 226, "w": "pocket", "m": "[名] ポケット", "pos": ["名"]}, {"no": 227, "w": "umbrella", "m": "[名] かさ", "pos": ["名"]}, {"no": 228, "w": "shoe", "m": "[名] （ふつう shoes で）くつ", "pos": ["名"]}, {"no": 229, "w": "picture", "m": "[名] 絵，写真", "pos": ["名"]}, {"no": 230, "w": "color", "m": "[名] 色", "pos": ["名"]}, {"no": 231, "w": "blue", "m": "[名] 青／青い", "pos": ["名", "形"]}, {"no": 232, "w": "white", "m": "[名] 白／白い", "pos": ["名", "形"]}, {"no": 233, "w": "orange", "m": "[名] オレンジ色，オレンジ／オレンジ色の", "pos": ["名", "形"]}, {"no": 234, "w": "yellow", "m": "[名] 黄色／黄色い", "pos": ["名", "形"]}, {"no": 235, "w": "pink", "m": "[名] ピンク色／ピンク色の", "pos": ["名", "形"]}, {"no": 236, "w": "green", "m": "[名] 緑色／緑色の", "pos": ["名", "形"]}, {"no": 237, "w": "red", "m": "[名] 赤／赤い", "pos": ["名", "形"]}, {"no": 238, "w": "purple", "m": "[名] 紫色／紫色の", "pos": ["名", "形"]}, {"no": 239, "w": "black", "m": "[名] 黒／黒い", "pos": ["名", "形"]}, {"no": 240, "w": "brown", "m": "[名] 茶色／茶色の", "pos": ["名", "形"]}, {"no": 241, "w": "sport", "m": "[名] スポーツ", "pos": ["名"]}, {"no": 242, "w": "tennis", "m": "[名] テニス", "pos": ["名"]}, {"no": 243, "w": "baseball", "m": "[名] 野球", "pos": ["名"]}, {"no": 244, "w": "basketball", "m": "[名] バスケットボール", "pos": ["名"]}, {"no": 245, "w": "soccer", "m": "[名] サッカー", "pos": ["名"]}, {"no": 246, "w": "volleyball", "m": "[名] バレーボール", "pos": ["名"]}, {"no": 247, "w": "softball", "m": "[名] ソフトボール", "pos": ["名"]}, {"no": 248, "w": "rugby", "m": "[名] ラグビー", "pos": ["名"]}, {"no": 249, "w": "badminton", "m": "[名] バドミントン", "pos": ["名"]}, {"no": 250, "w": "racket", "m": "[名] ラケット", "pos": ["名"]}, {"no": 251, "w": "ball", "m": "[名] ボール", "pos": ["名"]}, {"no": 252, "w": "game", "m": "[名] 試合，ゲーム", "pos": ["名"]}, {"no": 253, "w": "animal", "m": "[名] 動物", "pos": ["名"]}, {"no": 254, "w": "bird", "m": "[名] 鳥", "pos": ["名"]}, {"no": 255, "w": "cat", "m": "[名] ネコ", "pos": ["名"]}, {"no": 256, "w": "dog", "m": "[名] イヌ", "pos": ["名"]}, {"no": 257, "w": "rabbit", "m": "[名] ウサギ", "pos": ["名"]}, {"no": 258, "w": "hamster", "m": "[名] ハムスター", "pos": ["名"]}, {"no": 259, "w": "sheep", "m": "[名] ヒツジ", "pos": ["名"]}, {"no": 260, "w": "monkey", "m": "[名] サル", "pos": ["名"]}, {"no": 261, "w": "elephant", "m": "[名] ゾウ", "pos": ["名"]}, {"no": 262, "w": "mouse", "m": "[名] ハツカネズミ，マウス", "pos": ["名"]}, {"no": 263, "w": "horse", "m": "[名] 馬", "pos": ["名"]}, {"no": 264, "w": "fish", "m": "[名] 魚", "pos": ["名"]}, {"no": 265, "w": "kilogram", "m": "[名] キログラム", "pos": ["名"]}, {"no": 266, "w": "gram", "m": "[名] グラム", "pos": ["名"]}, {"no": 267, "w": "kilometer", "m": "[名] キロメートル", "pos": ["名"]}, {"no": 268, "w": "meter", "m": "[名] メートル", "pos": ["名"]}, {"no": 269, "w": "centimeter", "m": "[名] センチメートル", "pos": ["名"]}, {"no": 270, "w": "yen", "m": "[名] 円", "pos": ["名"]}, {"no": 271, "w": "dollar", "m": "[名] ドル", "pos": ["名"]}, {"no": 272, "w": "cent", "m": "[名] セント", "pos": ["名"]}, {"no": 273, "w": "spring", "m": "[名] 春", "pos": ["名"]}, {"no": 274, "w": "summer", "m": "[名] 夏", "pos": ["名"]}, {"no": 275, "w": "fall", "m": "[名] 秋", "pos": ["名"]}, {"no": 276, "w": "winter", "m": "[名] 冬", "pos": ["名"]}, {"no": 277, "w": "country", "m": "[名] 国", "pos": ["名"]}, {"no": 278, "w": "city", "m": "[名] 都市，市", "pos": ["名"]}, {"no": 279, "w": "world", "m": "[名] 世界", "pos": ["名"]}, {"no": 280, "w": "Japan", "m": "[名] 日本", "pos": ["名"]}, {"no": 281, "w": "Australia", "m": "[名] オーストラリア", "pos": ["名"]}, {"no": 282, "w": "Singapore", "m": "[名] シンガポール", "pos": ["名"]}, {"no": 283, "w": "Brazil", "m": "[名] ブラジル", "pos": ["名"]}, {"no": 284, "w": "Canada", "m": "[名] カナダ", "pos": ["名"]}, {"no": 285, "w": "English", "m": "[名] 英語／英語の", "pos": ["名", "形"]}, {"no": 286, "w": "Japanese", "m": "[名] 日本語／日本の", "pos": ["名", "形"]}, {"no": 287, "w": "French", "m": "[名] フランス語／フランスの", "pos": ["名", "形"]}, {"no": 288, "w": "Chinese", "m": "[名] 中国語／中国の", "pos": ["名", "形"]}, {"no": 289, "w": "day", "m": "[名] 日，1日", "pos": ["名"]}, {"no": 290, "w": "time", "m": "[名] 時刻，時間", "pos": ["名"]}, {"no": 291, "w": "hour", "m": "[名] 1時間", "pos": ["名"]}, {"no": 292, "w": "minute", "m": "[名] （時間の）分", "pos": ["名"]}, {"no": 293, "w": "morning", "m": "[名] 朝，午前", "pos": ["名"]}, {"no": 294, "w": "noon", "m": "[名] 正午", "pos": ["名"]}, {"no": 295, "w": "afternoon", "m": "[名] 午後", "pos": ["名"]}, {"no": 296, "w": "evening", "m": "[名] 夕方，晩", "pos": ["名"]}, {"no": 297, "w": "night", "m": "[名] 夜", "pos": ["名"]}, {"no": 298, "w": "today", "m": "[名] 今日／今日は", "pos": ["名", "副"]}, {"no": 299, "w": "tomorrow", "m": "[名] 明日／明日は", "pos": ["名", "副"]}, {"no": 300, "w": "tonight", "m": "[名] 今夜／今夜は", "pos": ["名", "副"]}, {"no": 301, "w": "date", "m": "[名] 日付", "pos": ["名"]}, {"no": 302, "w": "week", "m": "[名] 週，1週間", "pos": ["名"]}, {"no": 303, "w": "weekend", "m": "[名] 週末", "pos": ["名"]}, {"no": 304, "w": "month", "m": "[名] 月，1か月", "pos": ["名"]}, {"no": 305, "w": "year", "m": "[名] 年，1年", "pos": ["名"]}, {"no": 306, "w": "Sunday", "m": "[名] 日曜日", "pos": ["名"]}, {"no": 307, "w": "Monday", "m": "[名] 月曜日", "pos": ["名"]}, {"no": 308, "w": "Tuesday", "m": "[名] 火曜日", "pos": ["名"]}, {"no": 309, "w": "Wednesday", "m": "[名] 水曜日", "pos": ["名"]}, {"no": 310, "w": "Thursday", "m": "[名] 木曜日", "pos": ["名"]}, {"no": 311, "w": "Friday", "m": "[名] 金曜日", "pos": ["名"]}, {"no": 312, "w": "Saturday", "m": "[名] 土曜日", "pos": ["名"]}, {"no": 313, "w": "January", "m": "[名] 1月", "pos": ["名"]}, {"no": 314, "w": "February", "m": "[名] 2月", "pos": ["名"]}, {"no": 315, "w": "March", "m": "[名] 3月", "pos": ["名"]}, {"no": 316, "w": "April", "m": "[名] 4月", "pos": ["名"]}, {"no": 317, "w": "May", "m": "[名] 5月", "pos": ["名"]}, {"no": 318, "w": "June", "m": "[名] 6月", "pos": ["名"]}, {"no": 319, "w": "July", "m": "[名] 7月", "pos": ["名"]}, {"no": 320, "w": "August", "m": "[名] 8月", "pos": ["名"]}, {"no": 321, "w": "September", "m": "[名] 9月", "pos": ["名"]}, {"no": 322, "w": "October", "m": "[名] 10月", "pos": ["名"]}, {"no": 323, "w": "November", "m": "[名] 11月", "pos": ["名"]}, {"no": 324, "w": "December", "m": "[名] 12月", "pos": ["名"]}, {"no": 325, "w": "number", "m": "[名] 数，番号", "pos": ["名"]}, {"no": 326, "w": "one", "m": "[名] 1（の）", "pos": ["名", "形"]}, {"no": 327, "w": "two", "m": "[名] 2（の）", "pos": ["名", "形"]}, {"no": 328, "w": "three", "m": "[名] 3（の）", "pos": ["名", "形"]}, {"no": 329, "w": "four", "m": "[名] 4（の）", "pos": ["名", "形"]}, {"no": 330, "w": "five", "m": "[名] 5（の）", "pos": ["名", "形"]}, {"no": 331, "w": "six", "m": "[名] 6（の）", "pos": ["名", "形"]}, {"no": 332, "w": "seven", "m": "[名] 7（の）", "pos": ["名", "形"]}, {"no": 333, "w": "eight", "m": "[名] 8（の）", "pos": ["名", "形"]}, {"no": 334, "w": "nine", "m": "[名] 9（の）", "pos": ["名", "形"]}, {"no": 335, "w": "ten", "m": "[名] 10（の）", "pos": ["名", "形"]}, {"no": 336, "w": "eleven", "m": "[名] 11（の）", "pos": ["名", "形"]}, {"no": 337, "w": "twelve", "m": "[名] 12（の）", "pos": ["名", "形"]}, {"no": 338, "w": "thirteen", "m": "[名] 13（の）", "pos": ["名", "形"]}, {"no": 339, "w": "fourteen", "m": "[名] 14（の）", "pos": ["名", "形"]}, {"no": 340, "w": "fifteen", "m": "[名] 15（の）", "pos": ["名", "形"]}, {"no": 341, "w": "sixteen", "m": "[名] 16（の）", "pos": ["名", "形"]}, {"no": 342, "w": "seventeen", "m": "[名] 17（の）", "pos": ["名", "形"]}, {"no": 343, "w": "eighteen", "m": "[名] 18（の）", "pos": ["名", "形"]}, {"no": 344, "w": "nineteen", "m": "[名] 19（の）", "pos": ["名", "形"]}, {"no": 345, "w": "twenty", "m": "[名] 20（の）", "pos": ["名", "形"]}, {"no": 346, "w": "thirty", "m": "[名] 30（の）", "pos": ["名", "形"]}, {"no": 347, "w": "forty", "m": "[名] 40（の）", "pos": ["名", "形"]}, {"no": 348, "w": "fifty", "m": "[名] 50（の）", "pos": ["名", "形"]}, {"no": 349, "w": "sixty", "m": "[名] 60（の）", "pos": ["名", "形"]}, {"no": 350, "w": "seventy", "m": "[名] 70（の）", "pos": ["名", "形"]}, {"no": 351, "w": "eighty", "m": "[名] 80（の）", "pos": ["名", "形"]}, {"no": 352, "w": "ninety", "m": "[名] 90（の）", "pos": ["名", "形"]}, {"no": 353, "w": "hundred", "m": "[名] 100（の）", "pos": ["名", "形"]}, {"no": 354, "w": "thousand", "m": "[名] 1000（の）", "pos": ["名", "形"]}, {"no": 355, "w": "first", "m": "[名] 1番目（の）", "pos": ["名", "形"]}, {"no": 356, "w": "second", "m": "[名] 2番目（の）", "pos": ["名", "形"]}, {"no": 357, "w": "third", "m": "[名] 3番目（の）", "pos": ["名", "形"]}, {"no": 358, "w": "fourth", "m": "[名] 4番目（の）", "pos": ["名", "形"]}, {"no": 359, "w": "fifth", "m": "[名] 5番目（の）", "pos": ["名", "形"]}, {"no": 360, "w": "sixth", "m": "[名] 6番目（の）", "pos": ["名", "形"]}, {"no": 361, "w": "seventh", "m": "[名] 7番目（の）", "pos": ["名", "形"]}, {"no": 362, "w": "eighth", "m": "[名] 8番目（の）", "pos": ["名", "形"]}, {"no": 363, "w": "ninth", "m": "[名] 9番目（の）", "pos": ["名", "形"]}, {"no": 364, "w": "tenth", "m": "[名] 10番目（の）", "pos": ["名", "形"]}, {"no": 365, "w": "eleventh", "m": "[名] 11番目（の）", "pos": ["名", "形"]}, {"no": 366, "w": "twelfth", "m": "[名] 12番目（の）", "pos": ["名", "形"]}, {"no": 367, "w": "thirteenth", "m": "[名] 13番目（の）", "pos": ["名", "形"]}, {"no": 368, "w": "I", "m": "[代] 私は［が］", "pos": ["代"]}, {"no": 369, "w": "my", "m": "[代] 私の", "pos": ["代"]}, {"no": 370, "w": "me", "m": "[代] 私を［に］", "pos": ["代"]}, {"no": 371, "w": "mine", "m": "[代] 私のもの", "pos": ["代"]}, {"no": 372, "w": "you", "m": "[代] あなたは［が］，あなたたちは［が］", "pos": ["代"]}, {"no": 373, "w": "your", "m": "[代] あなたの，あなたたちの", "pos": ["代"]}, {"no": 374, "w": "you", "m": "[代] あなたを［に］，あなたたちを［に］", "pos": ["代"]}, {"no": 375, "w": "yours", "m": "[代] あなたのもの，あなたたちのもの", "pos": ["代"]}, {"no": 376, "w": "he", "m": "[代] 彼は［が］", "pos": ["代"]}, {"no": 377, "w": "his", "m": "[代] 彼の", "pos": ["代"]}, {"no": 378, "w": "him", "m": "[代] 彼を［に］", "pos": ["代"]}, {"no": 379, "w": "his", "m": "[代] 彼のもの", "pos": ["代"]}, {"no": 380, "w": "she", "m": "[代] 彼女は［が］", "pos": ["代"]}, {"no": 381, "w": "her", "m": "[代] 彼女の", "pos": ["代"]}, {"no": 382, "w": "her", "m": "[代] 彼女を［に］", "pos": ["代"]}, {"no": 383, "w": "hers", "m": "[代] 彼女のもの", "pos": ["代"]}, {"no": 384, "w": "it", "m": "[代] それは［が］", "pos": ["代"]}, {"no": 385, "w": "its", "m": "[代] それの", "pos": ["代"]}, {"no": 386, "w": "it", "m": "[代] それを［に］", "pos": ["代"]}, {"no": 387, "w": "we", "m": "[代] 私たちは［が］", "pos": ["代"]}, {"no": 388, "w": "our", "m": "[代] 私たちの", "pos": ["代"]}, {"no": 389, "w": "us", "m": "[代] 私たちを［に］", "pos": ["代"]}, {"no": 390, "w": "ours", "m": "[代] 私たちのもの", "pos": ["代"]}, {"no": 391, "w": "they", "m": "[代] 彼［彼女］らは［が］，それらは［が］", "pos": ["代"]}, {"no": 392, "w": "their", "m": "[代] 彼［彼女］らの，それらの", "pos": ["代"]}, {"no": 393, "w": "them", "m": "[代] 彼［彼女］らを［に］，それらを［に］", "pos": ["代"]}, {"no": 394, "w": "theirs", "m": "[代] 彼［彼女］らのもの，それらのもの", "pos": ["代"]}, {"no": 395, "w": "one", "m": "[代] （前に述べられた名詞の代わりとして）もの", "pos": ["代"]}, {"no": 396, "w": "everyone", "m": "[代] みんな，だれでも", "pos": ["代"]}, {"no": 397, "w": "this", "m": "[代] これ／この", "pos": ["代", "形"]}, {"no": 398, "w": "that", "m": "[代] あれ，それ／あの，その", "pos": ["代", "形"]}, {"no": 399, "w": "these", "m": "[代] これら／これらの", "pos": ["代", "形"]}, {"no": 400, "w": "those", "m": "[代] あれら，それら／あれらの，それらの", "pos": ["代", "形"]}, {"no": 401, "w": "the", "m": "[冠] その，あの", "pos": ["冠"]}, {"no": 402, "w": "a, an", "m": "[冠] 一つの，一人の", "pos": ["冠"]}, {"no": 403, "w": "is", "m": "[動] 〜である，〜にいる", "pos": ["動"]}, {"no": 404, "w": "are", "m": "[動] 〜である，〜にいる", "pos": ["動"]}, {"no": 405, "w": "am", "m": "[動] 〜である，〜にいる", "pos": ["動"]}, {"no": 406, "w": "be", "m": "[動] 〜にいる，〜である（be動詞の原形）", "pos": ["動"]}, {"no": 407, "w": "like", "m": "[動] 〜が好きである，〜を好む", "pos": ["動"]}, {"no": 408, "w": "know", "m": "[動] 〜を知っている", "pos": ["動"]}, {"no": 409, "w": "want", "m": "[動] 〜がほしい，〜をほしがる", "pos": ["動"]}, {"no": 410, "w": "have", "m": "[動] 〜を持っている，〜を食べる［飲む］", "pos": ["動"]}, {"no": 411, "w": "live", "m": "[動] 住んでいる，住む", "pos": ["動"]}, {"no": 412, "w": "love", "m": "[動] 〜が大好きである，〜を愛する", "pos": ["動"]}, {"no": 413, "w": "need", "m": "[動] 〜を必要とする", "pos": ["動"]}, {"no": 414, "w": "think", "m": "[動] （〜と）思う，考える", "pos": ["動"]}, {"no": 415, "w": "can", "m": "[助] 〜することができる，〜してもよい", "pos": ["助"]}, {"no": 416, "w": "do", "m": "[助] （疑問文・否定文をつくる）／〜をする，する", "pos": ["助", "動"]}, {"no": 417, "w": "does", "m": "[助] （疑問文・否定文をつくる）／〜をする，する（doの3人称単数現在形）", "pos": ["助", "動"]}, {"no": 418, "w": "see", "m": "[動] 〜が見える，〜を見る", "pos": ["動"]}, {"no": 419, "w": "meet", "m": "[動] 〜に会う，会う", "pos": ["動"]}, {"no": 420, "w": "go", "m": "[動] 行く", "pos": ["動"]}, {"no": 421, "w": "come", "m": "[動] 来る", "pos": ["動"]}, {"no": 422, "w": "start", "m": "[動] 始まる，〜を始める", "pos": ["動"]}, {"no": 423, "w": "begin", "m": "[動] 〜を始める，始まる", "pos": ["動"]}, {"no": 424, "w": "stop", "m": "[動] 〜を止める，止まる", "pos": ["動"]}, {"no": 425, "w": "find", "m": "[動] 〜を見つける", "pos": ["動"]}, {"no": 426, "w": "look", "m": "[動] （注意して）見る", "pos": ["動"]}, {"no": 427, "w": "take", "m": "[動] （乗り物）に乗る", "pos": ["動"]}, {"no": 428, "w": "get", "m": "[動] 〜を受け取る，〜を得る", "pos": ["動"]}, {"no": 429, "w": "snow", "m": "[動] 雪が降る／雪", "pos": ["動", "名"]}, {"no": 430, "w": "rain", "m": "[動] 雨が降る／雨", "pos": ["動", "名"]}, {"no": 431, "w": "work", "m": "[動] 働く／仕事", "pos": ["動", "名"]}, {"no": 432, "w": "use", "m": "[動] 〜を使う", "pos": ["動"]}, {"no": 433, "w": "swim", "m": "[動] 泳ぐ", "pos": ["動"]}, {"no": 434, "w": "ski", "m": "[動] スキーをする", "pos": ["動"]}, {"no": 435, "w": "skate", "m": "[動] スケートをする", "pos": ["動"]}, {"no": 436, "w": "camp", "m": "[動] キャンプをする", "pos": ["動"]}, {"no": 437, "w": "practice", "m": "[動] 〜を練習する／練習", "pos": ["動", "名"]}, {"no": 438, "w": "excuse", "m": "[動] 〜を許す", "pos": ["動"]}, {"no": 439, "w": "call", "m": "[動] 〜に電話をかける", "pos": ["動"]}, {"no": 440, "w": "listen", "m": "[動] 聞く", "pos": ["動"]}, {"no": 441, "w": "brush", "m": "[動] 〜をみがく／ブラシ", "pos": ["動", "名"]}, {"no": 442, "w": "make", "m": "[動] 〜を作る", "pos": ["動"]}, {"no": 443, "w": "wash", "m": "[動] 〜を洗う", "pos": ["動"]}, {"no": 444, "w": "eat", "m": "[動] 〜を食べる，食べる", "pos": ["動"]}, {"no": 445, "w": "cut", "m": "[動] 〜を切る", "pos": ["動"]}, {"no": 446, "w": "study", "m": "[動] 〜を勉強する，勉強する／勉強", "pos": ["動", "名"]}, {"no": 447, "w": "sleep", "m": "[動] 眠る", "pos": ["動"]}, {"no": 448, "w": "cook", "m": "[動] 〜を料理する，料理する／コック", "pos": ["動", "名"]}, {"no": 449, "w": "help", "m": "[動] 〜を手伝う，〜を助ける／助け", "pos": ["動", "名"]}, {"no": 450, "w": "drink", "m": "[動] 〜を飲む，飲む／飲み物", "pos": ["動", "名"]}, {"no": 451, "w": "close", "m": "[動] 〜を閉める，閉まる", "pos": ["動"]}, {"no": 452, "w": "clean", "m": "[動] 〜をそうじする，〜をきれいにする", "pos": ["動"]}, {"no": 453, "w": "talk", "m": "[動] 話す", "pos": ["動"]}, {"no": 454, "w": "give", "m": "[動] 〜を与える", "pos": ["動"]}, {"no": 455, "w": "put", "m": "[動] 〜を置く", "pos": ["動"]}, {"no": 456, "w": "open", "m": "[動] 〜を開ける，開く", "pos": ["動"]}, {"no": 457, "w": "speak", "m": "[動] 〜を話す，話す", "pos": ["動"]}, {"no": 458, "w": "stand", "m": "[動] 立つ", "pos": ["動"]}, {"no": 459, "w": "teach", "m": "[動] 〜を教える", "pos": ["動"]}, {"no": 460, "w": "read", "m": "[動] 〜を読む，読書する", "pos": ["動"]}, {"no": 461, "w": "write", "m": "[動] 〜を書く", "pos": ["動"]}, {"no": 462, "w": "sit", "m": "[動] すわる", "pos": ["動"]}, {"no": 463, "w": "play", "m": "[動] （スポーツ・ゲームなど）をする，（楽器）を演奏する", "pos": ["動"]}, {"no": 464, "w": "fly", "m": "[動] 飛ぶ", "pos": ["動"]}, {"no": 465, "w": "walk", "m": "[動] 歩く", "pos": ["動"]}, {"no": 466, "w": "enjoy", "m": "[動] 〜を楽しむ", "pos": ["動"]}, {"no": 467, "w": "sing", "m": "[動] 〜を歌う，歌う", "pos": ["動"]}, {"no": 468, "w": "ride", "m": "[動] 〜に乗る", "pos": ["動"]}, {"no": 469, "w": "run", "m": "[動] 走る", "pos": ["動"]}, {"no": 470, "w": "jog", "m": "[動] ジョギングをする", "pos": ["動"]}, {"no": 471, "w": "jump", "m": "[動] とぶ", "pos": ["動"]}, {"no": 472, "w": "dance", "m": "[動] 踊る／ダンス", "pos": ["動", "名"]}, {"no": 473, "w": "paint", "m": "[動] （絵の具で）〜を描く", "pos": ["動"]}, {"no": 474, "w": "buy", "m": "[動] 〜を買う", "pos": ["動"]}, {"no": 475, "w": "cold", "m": "[形] 寒い，冷たい／風邪", "pos": ["形", "名"]}, {"no": 476, "w": "hot", "m": "[形] 暑い，熱い", "pos": ["形"]}, {"no": 477, "w": "cloudy", "m": "[形] くもった，くもりの", "pos": ["形"]}, {"no": 478, "w": "rainy", "m": "[形] 雨の", "pos": ["形"]}, {"no": 479, "w": "sunny", "m": "[形] よく晴れた", "pos": ["形"]}, {"no": 480, "w": "snowy", "m": "[形] 雪の，雪の降る", "pos": ["形"]}, {"no": 481, "w": "windy", "m": "[形] 風の強い，風の吹く", "pos": ["形"]}, {"no": 482, "w": "warm", "m": "[形] 暖かい，温かい", "pos": ["形"]}, {"no": 483, "w": "fine", "m": "[形] 元気な，晴れた，すばらしい", "pos": ["形"]}, {"no": 484, "w": "happy", "m": "[形] 幸せな，うれしい", "pos": ["形"]}, {"no": 485, "w": "sleepy", "m": "[形] 眠い", "pos": ["形"]}, {"no": 486, "w": "busy", "m": "[形] 忙しい", "pos": ["形"]}, {"no": 487, "w": "great", "m": "[形] すばらしい", "pos": ["形"]}, {"no": 488, "w": "hungry", "m": "[形] おなかがすいた，空腹の", "pos": ["形"]}, {"no": 489, "w": "nice", "m": "[形] すてきな，よい", "pos": ["形"]}, {"no": 490, "w": "good", "m": "[形] よい，じょうずな", "pos": ["形"]}, {"no": 491, "w": "small", "m": "[形] 小さい", "pos": ["形"]}, {"no": 492, "w": "little", "m": "[形] 小さい", "pos": ["形"]}, {"no": 493, "w": "big", "m": "[形] 大きい", "pos": ["形"]}, {"no": 494, "w": "large", "m": "[形] （サイズなどが）大きい，広い", "pos": ["形"]}, {"no": 495, "w": "tall", "m": "[形] 背が高い，（木・建物などが）高い", "pos": ["形"]}, {"no": 496, "w": "high", "m": "[形] 高い，高さが〜ある", "pos": ["形"]}, {"no": 497, "w": "short", "m": "[形] 短い", "pos": ["形"]}, {"no": 498, "w": "long", "m": "[形] 長い，長さが〜の", "pos": ["形"]}, {"no": 499, "w": "much", "m": "[形] （量が）たくさんの，多量の", "pos": ["形"]}, {"no": 500, "w": "many", "m": "[形] （数が）たくさんの，多数の", "pos": ["形"]}, {"no": 501, "w": "all", "m": "[形] すべての，あらゆる", "pos": ["形"]}, {"no": 502, "w": "any", "m": "[形] （疑問文で）何か［いくつか］の，（否定文で）少しも［何も］", "pos": ["形"]}, {"no": 503, "w": "some", "m": "[形] いくらかの，いくつかの", "pos": ["形"]}, {"no": 504, "w": "right", "m": "[形] 正しい", "pos": ["形"]}, {"no": 505, "w": "pretty", "m": "[形] きれいな，かわいらしい", "pos": ["形"]}, {"no": 506, "w": "cute", "m": "[形] かわいい", "pos": ["形"]}, {"no": 507, "w": "beautiful", "m": "[形] 美しい", "pos": ["形"]}, {"no": 508, "w": "easy", "m": "[形] 簡単な", "pos": ["形"]}, {"no": 509, "w": "ready", "m": "[形] 用意ができて", "pos": ["形"]}, {"no": 510, "w": "free", "m": "[形] ひまな，自由な，無料の", "pos": ["形"]}, {"no": 511, "w": "soft", "m": "[形] やわらかい", "pos": ["形"]}, {"no": 512, "w": "next", "m": "[形] 次の", "pos": ["形"]}, {"no": 513, "w": "favorite", "m": "[形] お気に入りの，大好きな", "pos": ["形"]}, {"no": 514, "w": "last", "m": "[形] 最後の，この前の", "pos": ["形"]}, {"no": 515, "w": "every", "m": "[形] 毎〜，どの〜もすべての", "pos": ["形"]}, {"no": 516, "w": "sweet", "m": "[形] 甘い", "pos": ["形"]}, {"no": 517, "w": "late", "m": "[形] 遅い，遅れた", "pos": ["形"]}, {"no": 518, "w": "new", "m": "[形] 新しい", "pos": ["形"]}, {"no": 519, "w": "old", "m": "[形] 古い，年をとった", "pos": ["形"]}, {"no": 520, "w": "young", "m": "[形] 若い", "pos": ["形"]}, {"no": 521, "w": "fast", "m": "[形] 速い／速く", "pos": ["形", "副"]}, {"no": 522, "w": "slow", "m": "[形] （動きが）遅い，ゆっくりとした", "pos": ["形"]}, {"no": 523, "w": "here", "m": "[副] ここに，ここで", "pos": ["副"]}, {"no": 524, "w": "there", "m": "[副] そこに，そこで", "pos": ["副"]}, {"no": 525, "w": "up", "m": "[副] 上へ，上に", "pos": ["副"]}, {"no": 526, "w": "down", "m": "[副] 下へ，下に", "pos": ["副"]}, {"no": 527, "w": "out", "m": "[副] 外に，外へ", "pos": ["副"]}, {"no": 528, "w": "always", "m": "[副] いつも", "pos": ["副"]}, {"no": 529, "w": "usually", "m": "[副] たいてい，ふつう", "pos": ["副"]}, {"no": 530, "w": "often", "m": "[副] しばしば，よく", "pos": ["副"]}, {"no": 531, "w": "sometimes", "m": "[副] ときどき", "pos": ["副"]}, {"no": 532, "w": "now", "m": "[副] 今", "pos": ["副"]}, {"no": 533, "w": "then", "m": "[副] それから，それでは", "pos": ["副"]}, {"no": 534, "w": "early", "m": "[副] 早く", "pos": ["副"]}, {"no": 535, "w": "very", "m": "[副] とても", "pos": ["副"]}, {"no": 536, "w": "really", "m": "[副] 本当に", "pos": ["副"]}, {"no": 537, "w": "please", "m": "[副] どうぞ", "pos": ["副"]}, {"no": 538, "w": "not", "m": "[副] 〜でない，〜しない", "pos": ["副"]}, {"no": 539, "w": "just", "m": "[副] ただ〜だけ，ちょうど", "pos": ["副"]}, {"no": 540, "w": "also", "m": "[副] 〜もまた", "pos": ["副"]}, {"no": 541, "w": "too", "m": "[副] 〜もまた，あまりに〜すぎる", "pos": ["副"]}, {"no": 542, "w": "together", "m": "[副] いっしょに", "pos": ["副"]}, {"no": 543, "w": "well", "m": "[副] じょうずに，うまく", "pos": ["副"]}, {"no": 544, "w": "only", "m": "[副] ただ〜だけ", "pos": ["副"]}, {"no": 545, "w": "around", "m": "[副] 〜ころ，およそ", "pos": ["副"]}, {"no": 546, "w": "o'clock", "m": "[副] 〜時（ちょうど）", "pos": ["副"]}, {"no": 547, "w": "on", "m": "[前] 〜の上に，（手段）で", "pos": ["前"]}, {"no": 548, "w": "in", "m": "[前] （場所・位置）の中に［で］，（時間）に", "pos": ["前"]}, {"no": 549, "w": "under", "m": "[前] 〜の下に", "pos": ["前"]}, {"no": 550, "w": "about", "m": "[前] 〜について（の）／およそ，約", "pos": ["前", "副"]}, {"no": 551, "w": "at", "m": "[前] （場所）に［で］，（時刻）に", "pos": ["前"]}, {"no": 552, "w": "of", "m": "[前] （所有・所属）の", "pos": ["前"]}, {"no": 553, "w": "for", "m": "[前] 〜のために，（時間）の間", "pos": ["前"]}, {"no": 554, "w": "with", "m": "[前] 〜といっしょに，（手段）で", "pos": ["前"]}, {"no": 555, "w": "by", "m": "[前] （場所）のそばに，（手段）で", "pos": ["前"]}, {"no": 556, "w": "from", "m": "[前] （場所）から，（時間）から", "pos": ["前"]}, {"no": 557, "w": "after", "m": "[前] 〜の後に", "pos": ["前"]}, {"no": 558, "w": "before", "m": "[前] 〜の前に", "pos": ["前"]}, {"no": 559, "w": "and", "m": "[接] 〜と…，そして", "pos": ["接"]}, {"no": 560, "w": "or", "m": "[接] 〜か…", "pos": ["接"]}, {"no": 561, "w": "but", "m": "[接] けれども，しかし", "pos": ["接"]}, {"no": 562, "w": "so", "m": "[接] それで，だから", "pos": ["接"]}, {"no": 563, "w": "what", "m": "[疑] 何，何の", "pos": ["疑"]}, {"no": 564, "w": "where", "m": "[疑] どこに，どこへ", "pos": ["疑"]}, {"no": 565, "w": "when", "m": "[疑] いつ", "pos": ["疑"]}, {"no": 566, "w": "who", "m": "[疑] だれ，だれが", "pos": ["疑"]}, {"no": 567, "w": "whose", "m": "[疑] だれの", "pos": ["疑"]}, {"no": 568, "w": "which", "m": "[疑] どの，どれ", "pos": ["疑"]}, {"no": 569, "w": "why", "m": "[疑] なぜ，どうして", "pos": ["疑"]}, {"no": 570, "w": "how", "m": "[疑] どうやって，どれくらい", "pos": ["疑"]}, {"no": 571, "w": "get up", "m": "[熟] 起きる", "pos": ["熟"]}, {"no": 572, "w": "like dancing", "m": "[熟] 踊ることが好きだ", "pos": ["熟"]}, {"no": 573, "w": "go to ～", "m": "[熟] 〜へ行く", "pos": ["熟"]}, {"no": 574, "w": "go fishing", "m": "[熟] 釣りに行く", "pos": ["熟"]}, {"no": 575, "w": "speak to ～", "m": "[熟] 〜と話す", "pos": ["熟"]}, {"no": 576, "w": "listen to ～", "m": "[熟] 〜を聞く", "pos": ["熟"]}, {"no": 577, "w": "go home", "m": "[熟] 家に帰る", "pos": ["熟"]}, {"no": 578, "w": "take a bath", "m": "[熟] 風呂に入る", "pos": ["熟"]}, {"no": 579, "w": "take a shower", "m": "[熟] シャワーを浴びる", "pos": ["熟"]}, {"no": 580, "w": "do my homework", "m": "[熟] 宿題をする", "pos": ["熟"]}, {"no": 581, "w": "look at ～", "m": "[熟] 〜を見る", "pos": ["熟"]}, {"no": 582, "w": "be in the ～ club", "m": "[熟] 〜部に入っている", "pos": ["熟"]}, {"no": 583, "w": "be on the ～ team", "m": "[熟] 〜のチームに入っている", "pos": ["熟"]}, {"no": 584, "w": "come to ～", "m": "[熟] 〜に来る", "pos": ["熟"]}, {"no": 585, "w": "take a picture", "m": "[熟] 写真をとる", "pos": ["熟"]}, {"no": 586, "w": "live in ～", "m": "[熟] 〜に住んでいる", "pos": ["熟"]}, {"no": 587, "w": "talk about ～", "m": "[熟] 〜について話す", "pos": ["熟"]}, {"no": 588, "w": "sit down", "m": "[熟] すわる", "pos": ["熟"]}, {"no": 589, "w": "stand up", "m": "[熟] 立ち上がる", "pos": ["熟"]}, {"no": 590, "w": "come from ～", "m": "[熟] 〜の出身である", "pos": ["熟"]}, {"no": 591, "w": "at school", "m": "[熟] 学校で［に］", "pos": ["熟"]}, {"no": 592, "w": "at home", "m": "[熟] 家で［に］", "pos": ["熟"]}, {"no": 593, "w": "over there", "m": "[熟] あそこに，向こうに", "pos": ["熟"]}, {"no": 594, "w": "～ year(s) old", "m": "[熟] 〜歳", "pos": ["熟"]}, {"no": 595, "w": "after school", "m": "[熟] 放課後", "pos": ["熟"]}, {"no": 596, "w": "from ～ to …", "m": "[熟] （時間，場所）から（時間，場所）まで", "pos": ["熟"]}, {"no": 597, "w": "on TV", "m": "[熟] テレビで", "pos": ["熟"]}, {"no": 598, "w": "a lot of ～", "m": "[熟] たくさんの〜", "pos": ["熟"]}, {"no": 599, "w": "a cup of ～", "m": "[熟] カップ1杯の〜", "pos": ["熟"]}, {"no": 600, "w": "a glass of ～", "m": "[熟] コップ1杯の〜", "pos": ["熟"]}, {"no": 1011, "w": "Good morning, Ms. Smith. How are you doing?", "m": "[会] おはようございます，スミス先生。お元気ですか。", "pos": ["会"]}, {"no": 1012, "w": "I'm fine, and you?", "m": "[会] 元気よ，あなたはどう？", "pos": ["会"]}, {"no": 1021, "w": "Hi, Tim. This is my friend, Ken.", "m": "[会] こんにちは，ティム。こちらは私の友達のケンよ。", "pos": ["会"]}, {"no": 1022, "w": "I'm Tim. Nice to meet you.", "m": "[会] ティムです。はじめまして。", "pos": ["会"]}, {"no": 1031, "w": "Goodbye. See you.", "m": "[会] さようなら。またね。", "pos": ["会"]}, {"no": 1032, "w": "Bye. See you tomorrow.", "m": "[会] じゃあね。また明日会いましょう。", "pos": ["会"]}, {"no": 1041, "w": "Have a nice day.", "m": "[会] よい1日を。", "pos": ["会"]}, {"no": 1042, "w": "Thank you. You, too.", "m": "[会] ありがとう。あなたもね。", "pos": ["会"]}, {"no": 1051, "w": "What's your name?", "m": "[会] あなたの名前は何ですか。", "pos": ["会"]}, {"no": 1052, "w": "My name is Ellen.", "m": "[会] 私の名前はエレンです。", "pos": ["会"]}, {"no": 1061, "w": "Where are you from?", "m": "[会] あなたはどこの出身ですか。", "pos": ["会"]}, {"no": 1062, "w": "I'm from Japan.", "m": "[会] 日本の出身です。", "pos": ["会"]}, {"no": 1071, "w": "How old are you?", "m": "[会] 何歳ですか。", "pos": ["会"]}, {"no": 1072, "w": "I'm ten years old.", "m": "[会] 10歳です。", "pos": ["会"]}, {"no": 1081, "w": "I like cats. How about you?", "m": "[会] ぼくはネコが好き。きみはどう？", "pos": ["会"]}, {"no": 1082, "w": "Me, too.", "m": "[会] 私も。", "pos": ["会"]}, {"no": 1091, "w": "Can I see your book?", "m": "[会] きみの本を見てもいい？", "pos": ["会"]}, {"no": 1092, "w": "Of course. Here you are.", "m": "[会] もちろん。どうぞ。", "pos": ["会"]}, {"no": 1101, "w": "Can you close the window?", "m": "[会] 窓を閉めてくれる？", "pos": ["会"]}, {"no": 1102, "w": "Sure.", "m": "[会] いいよ。", "pos": ["会"]}, {"no": 1111, "w": "Let's eat lunch there.", "m": "[会] あそこで昼食を食べましょう。", "pos": ["会"]}, {"no": 1112, "w": "Good idea.", "m": "[会] いい考えね。", "pos": ["会"]}, {"no": 1121, "w": "Please open the door, Ken.", "m": "[会] ケン，ドアを開けてください。", "pos": ["会"]}, {"no": 1122, "w": "All right.", "m": "[会] わかりました。", "pos": ["会"]}, {"no": 1131, "w": "Paul, come on! It's time for dinner.", "m": "[会] ポール，いらっしゃい！夕食の時間よ。", "pos": ["会"]}, {"no": 1132, "w": "OK. I'm coming!", "m": "[会] わかった。今行くよ！", "pos": ["会"]}, {"no": 1141, "w": "Don't use your phone here.", "m": "[会] ここで電話を使わないでください。", "pos": ["会"]}, {"no": 1142, "w": "Oh, I'm sorry.", "m": "[会] ああ，ごめんなさい。", "pos": ["会"]}, {"no": 1151, "w": "Wash your face before breakfast.", "m": "[会] 朝食前に顔を洗いなさい。", "pos": ["会"]}, {"no": 1152, "w": "OK.", "m": "[会] わかったよ。", "pos": ["会"]}, {"no": 1161, "w": "You can't take pictures here.", "m": "[会] ここで写真をとってはいけません。", "pos": ["会"]}, {"no": 1162, "w": "I see.", "m": "[会] わかりました。", "pos": ["会"]}, {"no": 1171, "w": "How much is this cap?", "m": "[会] この帽子はいくらですか。", "pos": ["会"]}, {"no": 1172, "w": "It's ten dollars.", "m": "[会] 10ドルです。", "pos": ["会"]}, {"no": 1181, "w": "Here's your change.", "m": "[会] はい，おつりです。", "pos": ["会"]}, {"no": 1182, "w": "Thanks.", "m": "[会] ありがとうございます。", "pos": ["会"]}, {"no": 1191, "w": "Thank you for your help.", "m": "[会] 手伝ってくれてありがとう。", "pos": ["会"]}, {"no": 1192, "w": "You're welcome.", "m": "[会] どういたしまして。", "pos": ["会"]}, {"no": 1201, "w": "Welcome to my house!", "m": "[会] ようこそわが家へ！", "pos": ["会"]}, {"no": 1202, "w": "Thank you for inviting me.", "m": "[会] お招きいただきありがとう。", "pos": ["会"]}, {"no": 1211, "w": "Hello. Is Hanako at home?", "m": "[会] もしもし。花子さんはいらっしゃいますか。", "pos": ["会"]}, {"no": 1212, "w": "Sorry, she is at the library now.", "m": "[会] ごめんなさい，彼女は今，図書館にいるの。", "pos": ["会"]}, {"no": 1221, "w": "Does this bus go to Minami Station?", "m": "[会] このバスは南駅へ行きますか。", "pos": ["会"]}, {"no": 1222, "w": "Yes, it does.", "m": "[会] はい，行きます。", "pos": ["会"]}, {"no": 1231, "w": "Excuse me, where is the zoo?", "m": "[会] すみません，動物園はどこですか。", "pos": ["会"]}, {"no": 1232, "w": "It's near the park.", "m": "[会] 公園の近くです。", "pos": ["会"]}, {"no": 1241, "w": "Do you want some chocolate?", "m": "[会] チョコレートがほしい？", "pos": ["会"]}, {"no": 1242, "w": "No, thank you.", "m": "[会] ううん，いらないよ。", "pos": ["会"]}, {"no": 1251, "w": "How do you go there?", "m": "[会] きみはそこへはどうやって行くの？", "pos": ["会"]}, {"no": 1252, "w": "I go by bus.", "m": "[会] バスで行くよ。", "pos": ["会"]}, {"no": 1261, "w": "How is the weather?", "m": "[会] 天気はどう？", "pos": ["会"]}, {"no": 1262, "w": "It's rainy.", "m": "[会] 雨だよ。", "pos": ["会"]}, {"no": 1271, "w": "How long do you study English every day?", "m": "[会] あなたは毎日どのくらい英語を勉強するの？", "pos": ["会"]}, {"no": 1272, "w": "For two hours.", "m": "[会] 2時間だよ。", "pos": ["会"]}, {"no": 1281, "w": "How tall is your father?", "m": "[会] あなたのお父さんはどれくらいの背の高さなの？", "pos": ["会"]}, {"no": 1282, "w": "He is 180 centimeters tall.", "m": "[会] 彼の身長は180センチメートルだよ。", "pos": ["会"]}, {"no": 1291, "w": "How many books do you have?", "m": "[会] きみは何冊の本を持っているの？", "pos": ["会"]}, {"no": 1292, "w": "I have about 300 books.", "m": "[会] 私はだいたい300冊の本を持っているよ。", "pos": ["会"]}, {"no": 1301, "w": "What do you do on Saturday?", "m": "[会] あなたは土曜日には何をしますか。", "pos": ["会"]}, {"no": 1302, "w": "I read books.", "m": "[会] 私は本を読むの。", "pos": ["会"]}, {"no": 1311, "w": "What do you want for dinner?", "m": "[会] あなたは夕ご飯に何が食べたい？", "pos": ["会"]}, {"no": 1312, "w": "I want curry and rice.", "m": "[会] カレーライスがいいな。", "pos": ["会"]}, {"no": 1321, "w": "What's the date today?", "m": "[会] 今日は何月何日？", "pos": ["会"]}, {"no": 1322, "w": "It's August 10th.", "m": "[会] 8月10日だよ。", "pos": ["会"]}, {"no": 1331, "w": "What day is it today?", "m": "[会] 今日は何曜日？", "pos": ["会"]}, {"no": 1332, "w": "It's Wednesday.", "m": "[会] 水曜日だよ。", "pos": ["会"]}, {"no": 1341, "w": "What time is it?", "m": "[会] 何時？", "pos": ["会"]}, {"no": 1342, "w": "It's seven ten.", "m": "[会] 7時10分だよ。", "pos": ["会"]}, {"no": 1351, "w": "What time do you come to school?", "m": "[会] 何時に学校に来るの？", "pos": ["会"]}, {"no": 1352, "w": "At eight o'clock.", "m": "[会] 8時です。", "pos": ["会"]}, {"no": 1361, "w": "When is the party?", "m": "[会] パーティーはいつ？", "pos": ["会"]}, {"no": 1362, "w": "It's next Sunday.", "m": "[会] 次の日曜日だよ。", "pos": ["会"]}, {"no": 1371, "w": "Where do you want to go?", "m": "[会] どこへ行きたい？", "pos": ["会"]}, {"no": 1372, "w": "I want to go to the zoo.", "m": "[会] 動物園へ行きたいな。", "pos": ["会"]}, {"no": 1381, "w": "Which do you want, this shirt or that shirt?", "m": "[会] このシャツとあのシャツではどちらがほしい？", "pos": ["会"]}, {"no": 1382, "w": "I want this one.", "m": "[会] このシャツがほしいな。", "pos": ["会"]}, {"no": 1391, "w": "Who is this man?", "m": "[会] この男性はだれ？", "pos": ["会"]}, {"no": 1392, "w": "He is my grandfather.", "m": "[会] 彼はぼくの祖父だよ。", "pos": ["会"]}, {"no": 1401, "w": "Whose car is that?", "m": "[会] あれはだれの車？", "pos": ["会"]}, {"no": 1402, "w": "It's my father's.", "m": "[会] 私の父のよ。", "pos": ["会"]}];
+const FIRST_NO = 1;
+const TOTAL_WORDS = 600;
+const CHAPTERS = {22:'生き物',23:'単位・季節',24:'国・都市・言語',25:'時',26:'日付①',27:'日付②',28:'数①',29:'数②',30:'代名詞①',31:'代名詞②・冠詞'};
+
+const $ = id => document.getElementById(id);
+const NUM_CHOICES = 6;
+const CIRCLED = ['①','②','③','④','⑤','⑥'];
+const TIME_LIMITS = {timed10:10000, timed7:7000, timed5:5000};
+
+// Strip internal POS-classification tags ([自]/[他]/[名]/[形]/[副]/[前]/[接]/[助]/[動]/[熟])
+// from displayed meaning text, and insert a line break before each genuine
+// numbered sub-sense marker (①②③…) so multi-sense entries read as separate
+// lines on a phone screen. This only changes what is DISPLAYED — word.pos
+// (used by the distractor-selection algorithm) is untouched.
+const POS_TAG_RE = /\[(自|他|名|形|副|前|接|助|動|熟|代|冠|疑|会)\]\s*/g;
+const CIRCLED_SET = new Set(['①','②','③','④','⑤','⑥','⑦','⑧','⑨']);
+const OPEN_BRACKETS = new Set(['（','(','〈','[']);
+const CLOSE_BRACKETS = new Set(['）',')','〉',']']);
+function formatMeaning(raw){
+  const s = raw.replace(POS_TAG_RE, '');
+  let depth = 0;
+  const candidates = [];
+  for(let i=0;i<s.length;i++){
+    const ch = s[i];
+    if(OPEN_BRACKETS.has(ch)) depth++;
+    else if(CLOSE_BRACKETS.has(ch)) depth--;
+    else if(CIRCLED_SET.has(ch) && depth===0) candidates.push(i);
+  }
+  const realSplits = [];
+  for(let idx=0; idx<candidates.length; idx++){
+    const pos = candidates[idx];
+    if(idx>0 && pos === candidates[idx-1]+1) continue; // adjacent markers -> not a real split (back-reference note)
+    if(s.slice(Math.max(0,pos-2),pos) === '分の') continue; // fraction notation, e.g. 4分の1
+    realSplits.push(pos);
+  }
+  if(realSplits.length===0) return s.trim();
+  const out = [];
+  let prev = 0;
+  for(const pos of realSplits){
+    const seg = s.slice(prev,pos).trim();
+    if(seg) out.push(seg);
+    prev = pos;
+  }
+  const tail = s.slice(prev).trim();
+  if(tail) out.push(tail);
+  return out.join('\n');
+}
+function modeLabel(m){
+  if(m==='timed10') return '10秒';
+  if(m==='timed5') return '5秒';
+  if(m==='timed7') return '7秒';
+  return 'フリー';
+}
+
+/* ---------- distractor selection (meaning-similarity based; no POS data available) ---------- */
+function bigrams(s){
+  const set = new Set();
+  for(let i=0;i<s.length-1;i++){ set.add(s.substr(i,2)); }
+  return set;
+}
+function meaningSimilarity(a,b){
+  const A = bigrams(a), B = bigrams(b);
+  let n = 0;
+  A.forEach(x=>{ if(B.has(x)) n++; });
+  return n;
+}
+
+let currentScreen = 'setup';
+let currentRanges = [];
+let quizQueue = [];
+let currentIndex = 0;
+let correctCount = 0;
+let wrongCount = 0;
+let mistakes = {};
+let scheduledRepeat = new Set();
+let positionCounts = new Array(NUM_CHOICES).fill(0);
+let answered = false;
+let currentOptions = null;
+let selectedRangeInfo = null;
+let requestedCount = 20;
+let answerMode = 'normal'; // 'normal' | 'timed7' | 'timed5' | 'timed3'
+let timedMode = false;
+let timeLimitMs = 3000;
+let timerInterval = null;
+let timeRemaining = 0;
+let isWeakMode = false;
+let weakSessionWordNos = [];
+let weakSessionCorrectOnce = new Set();
+
+/* ---------- 苦手単語リスト (persisted to this browser's localStorage) ----------
+   Every wrong answer, in any mode, is recorded here with a running wrong-count
+   (used for the ranking) and a mastery counter. The mastery counter only moves
+   in 苦手単語トレーニング mode: finishing a training set where the word was
+   answered correctly at least once adds 1 to its mastery count (cumulative
+   across any number of separate training sets, not reset by an in-between
+   miss). Once a word's mastery count reaches 5 it graduates and is removed
+   from the list entirely. */
+const WEAK_STORE_KEY = 'meishiWeakWords';
+const MASTERY_GOAL = 5;
+function loadWeakStore(){
+  try{
+    const raw = localStorage.getItem(WEAK_STORE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  }catch(e){ return {}; }
+}
+function saveWeakStore(store){
+  try{ localStorage.setItem(WEAK_STORE_KEY, JSON.stringify(store)); }catch(e){}
+}
+function recordWrongWord(word){
+  const store = loadWeakStore();
+  const key = String(word.no);
+  if(!store[key]) store[key] = {no:word.no, wrong:0, mastery:0};
+  store[key].wrong = (store[key].wrong||0) + 1;
+  store[key].lastWrongAt = Date.now();
+  saveWeakStore(store);
+}
+function getWeakList(){
+  const store = loadWeakStore();
+  return Object.keys(store)
+    .map(k => store[k])
+    .map(e => ({...e, word: WORDS.find(w=>w.no===e.no)}))
+    .filter(e => e.word)
+    .sort((a,b)=> (b.wrong||0)-(a.wrong||0) || a.no-b.no);
+}
+function updateWeakCountBadge(){
+  const n = getWeakList().length;
+  const badge = $('weakCtaCount');
+  if(badge) badge.textContent = `${n}語`;
+}
+function applyWeakSessionResults(){
+  const store = loadWeakStore();
+  const graduated = [];
+  weakSessionWordNos.forEach(no=>{
+    const key = String(no);
+    if(!store[key]) return;
+    if(weakSessionCorrectOnce.has(no)){
+      store[key].mastery = (store[key].mastery||0) + 1;
+      if(store[key].mastery >= MASTERY_GOAL){
+        graduated.push(WORDS.find(w=>w.no===no) || {no, w:'', m:''});
+        delete store[key];
+      }
+    }
+  });
+  saveWeakStore(store);
+  return graduated;
+}
+async function exportWeakStore(){
+  const msg = $('weakImportMsg');
+  const store = loadWeakStore();
+  const payload = {app:'meishi-quiz', type:'weak-words-backup', exportedAt:new Date().toISOString(), data:store};
+  const text = JSON.stringify(payload, null, 2);
+  const d = new Date();
+  const stamp = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+  const filename = `meishi-weak-backup-${stamp}.json`;
+
+  /* Inside a published Claude Artifact, a plain <a download> link is not
+     granted by the viewer sandbox and silently does nothing, so use the
+     platform's downloads capability there. Outside it (e.g. on GitHub
+     Pages, where window.claude is undefined) fall back to a normal
+     browser download. */
+  if(window.claude && typeof window.claude.use === 'function'){
+    try{
+      const downloads = await window.claude.use('downloads');
+      if(downloads){
+        await downloads.save({filename, data: text});
+        if(msg){ msg.textContent = 'バックアップファイルを保存しました。'; msg.style.color = 'var(--success-ink)'; }
+        return;
+      }
+    }catch(e){
+      if(msg){ msg.textContent = 'バックアップの保存をキャンセルしたか、保存できませんでした。'; msg.style.color = 'var(--danger-ink)'; }
+      return;
+    }
+  }
+  try{
+    const blob = new Blob([text], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url), 2000);
+    if(msg){ msg.textContent = 'バックアップファイルを保存しました。'; msg.style.color = 'var(--success-ink)'; }
+  }catch(e){
+    if(msg){ msg.textContent = 'バックアップの保存に失敗しました。'; msg.style.color = 'var(--danger-ink)'; }
+  }
+}
+function importWeakStoreFromFile(file){
+  const msg = $('weakImportMsg');
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(){
+    try{
+      const parsed = JSON.parse(reader.result);
+      const incoming = (parsed && parsed.data && typeof parsed.data === 'object') ? parsed.data : parsed;
+      if(!incoming || typeof incoming !== 'object') throw new Error('invalid backup file');
+      const current = loadWeakStore();
+      let count = 0;
+      Object.keys(incoming).forEach(k=>{
+        const inc = incoming[k];
+        if(!inc || typeof inc.no === 'undefined') return;
+        count++;
+        const cur = current[k];
+        if(!cur){
+          current[k] = {no:inc.no, wrong:inc.wrong||0, mastery:inc.mastery||0, lastWrongAt:inc.lastWrongAt||0};
+        } else {
+          current[k] = {
+            no: cur.no,
+            wrong: Math.max(cur.wrong||0, inc.wrong||0),
+            mastery: Math.max(cur.mastery||0, inc.mastery||0),
+            lastWrongAt: Math.max(cur.lastWrongAt||0, inc.lastWrongAt||0)
+          };
+        }
+      });
+      saveWeakStore(current);
+      renderWeakScreen();
+      if(msg){ msg.textContent = `復元しました（${count}語分を読み込みました）。`; msg.style.color = 'var(--success-ink)'; }
+    }catch(e){
+      if(msg){ msg.textContent = 'ファイルを読み込めませんでした。バックアップ用のJSONファイルを選んでください。'; msg.style.color = 'var(--danger-ink)'; }
+    }
+  };
+  reader.onerror = function(){
+    if(msg){ msg.textContent = 'ファイルの読み込み中にエラーが発生しました。'; msg.style.color = 'var(--danger-ink)'; }
+  };
+  reader.readAsText(file);
+}
+function renderWeakScreen(){
+  const list = getWeakList();
+  const area = $('weakListArea');
+  area.innerHTML = '';
+  const startBtn = $('weakStartBtn');
+
+  if(list.length===0){
+    const p = document.createElement('p');
+    p.className = 'weak-empty';
+    p.textContent = '苦手単語はまだありません。テストで間違えると、ここに自動的に追加されます。';
+    area.appendChild(p);
+    startBtn.disabled = true;
+    $('weakSizeSummary').textContent = '';
+    updateWeakCountBadge();
+    return;
+  }
+
+  startBtn.disabled = false;
+  const wrap = document.createElement('div');
+  wrap.className = 'mistake-table-wrap';
+  const table = document.createElement('table');
+  table.className = 'mistake-table weak-rank-table';
+  table.innerHTML = '<thead><tr><th>順位</th><th>単語</th><th>意味</th><th>間違えた回数</th><th>習熟度</th></tr></thead>';
+  const tbody = document.createElement('tbody');
+  list.forEach((e,i)=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      `<td class="rank">${i+1}</td>` +
+      `<td class="word"></td>` +
+      `<td class="meaning"></td>` +
+      `<td class="count">${e.wrong||0}回</td>` +
+      `<td class="mastery">${e.mastery||0}/${MASTERY_GOAL}</td>`;
+    tr.children[1].textContent = e.word.w;
+    tr.children[2].textContent = formatMeaning(e.word.m);
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  wrap.appendChild(table);
+  area.appendChild(wrap);
+
+  const sizeSel = document.querySelector('input[name="weakSize"]:checked').value;
+  const effective = sizeSel==='all' ? list.length : Math.min(30, list.length);
+  $('weakSizeSummary').innerHTML = `現在の苦手単語: <strong>${list.length}語</strong>／このセットの出題数: <strong>${effective}問</strong>`;
+  updateWeakCountBadge();
+}
+function startWeakTraining(){
+  getAudioCtx();
+  const list = getWeakList();
+  if(list.length===0) return;
+  const sizeSel = document.querySelector('input[name="weakSize"]:checked').value;
+  const effective = sizeSel==='all' ? list.length : Math.min(30, list.length);
+  quizQueue = shuffle(list.map(e=>e.word)).slice(0, effective);
+  weakSessionWordNos = Array.from(new Set(quizQueue.map(w=>w.no)));
+  weakSessionCorrectOnce = new Set();
+  isWeakMode = true;
+  currentIndex = 0;
+  correctCount = 0;
+  wrongCount = 0;
+  mistakes = {};
+  scheduledRepeat = new Set();
+  positionCounts = new Array(NUM_CHOICES).fill(0);
+  selectedRangeInfo = {label:`苦手単語トレーニング（${effective}問／苦手単語${list.length}語中）`};
+  requestedCount = effective;
+  answerMode = document.querySelector('input[name="weakMode"]:checked').value;
+  timedMode = answerMode !== 'normal';
+  timeLimitMs = TIME_LIMITS[answerMode] || 3000;
+  showScreen('quiz');
+  renderQuestion();
+}
+
+/* ---------- audio (synthesized, no external assets) ---------- */
+function getAudioCtx(){
+  try{
+    if(!window._audioCtx){
+      window._audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    }
+    if(window._audioCtx.state === 'suspended'){ window._audioCtx.resume(); }
+    return window._audioCtx;
+  }catch(e){ return null; }
+}
+function playCorrectSound(){
+  /* 正解＝フリックリーディングと同じ「キラ・リン」。短い2音のあと、高い音を長めに響かせる */
+  const ctx = getAudioCtx();
+  if(!ctx) return;
+  try{
+    const now = ctx.currentTime;
+    [[1976,0,.18,.09],[2637,.075,.18,.09],[3951,.15,.7,.11]].forEach(([f,dt,len,v])=>{
+      const t = now + dt;
+      [[f,v],[f*2.01,v*.3]].forEach(([fr,vv])=>{
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = fr;
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(vv, t+0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t+len);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(t); osc.stop(t+len+0.05);
+      });
+    });
+  }catch(e){}
+}
+function playWrongSound(){
+  /* 不正解＝フリックリーディングと同じ「ブー」。少しひかえめな音量にしてある */
+  const ctx = getAudioCtx();
+  if(!ctx) return;
+  try{
+    const now = ctx.currentTime;
+    [[170,.058,'sine'],[340,.016,'triangle']].forEach(([f,v,ty])=>{
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = ty;
+      osc.frequency.setValueAtTime(f, now);
+      osc.frequency.linearRampToValueAtTime(f*0.82, now+0.32);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(v, now+0.03);
+      gain.gain.setValueAtTime(v, now+0.16);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now+0.36);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(now); osc.stop(now+0.4);
+    });
+  }catch(e){}
+}
+function playPerfectFanfare(){
+  /* 全問正解＝「キラ・キラ・リン」。キラがもう一度重なってから、高い音が長く響く */
+  const ctx = getAudioCtx();
+  if(!ctx) return;
+  try{
+    const now = ctx.currentTime;
+    [[1976,0,.16,.085],[2637,.075,.16,.085],[1976,.15,.16,.09],[2637,.225,.16,.09],[3951,.3,.75,.12]].forEach(([f,dt,len,v])=>{
+      const t = now + dt;
+      [[f,v],[f*2.01,v*.3]].forEach(([fr,vv])=>{
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = fr;
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(vv, t+0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t+len);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(t); osc.stop(t+len+0.05);
+      });
+    });
+  }catch(e){}
+}
+
+/* ---------- confetti ---------- */
+function prefersReducedMotion(){
+  return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+function launchConfetti(){
+  if(prefersReducedMotion()) return;
+  const colors = ['#2F6FED','#7AA6FF','#FFD166','#5FC98B','#1B4FCB','#FFFFFF'];
+  const layer = document.createElement('div');
+  layer.className = 'confetti-layer';
+  document.body.appendChild(layer);
+  for(let i=0;i<50;i++){
+    const el = document.createElement('span');
+    el.className = 'confetti-piece';
+    el.style.left = (Math.random()*100)+'%';
+    el.style.background = colors[Math.floor(Math.random()*colors.length)];
+    el.style.animationDelay = (Math.random()*0.35)+'s';
+    el.style.transform = `rotate(${Math.floor(Math.random()*360)}deg)`;
+    layer.appendChild(el);
+  }
+  setTimeout(()=>layer.remove(), 2700);
+}
+function launchSparkles(){
+  /* 全問正解の「キラキラキラ〜」に合わせた、きらめくスター演出 */
+  if(prefersReducedMotion()) return;
+  const symbols = ['✨','⭐','💫'];
+  const layer = document.createElement('div');
+  layer.className = 'sparkle-layer';
+  document.body.appendChild(layer);
+  for(let i=0;i<26;i++){
+    const el = document.createElement('span');
+    el.className = 'sparkle-piece';
+    el.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left = (Math.random()*100)+'%';
+    el.style.top = (Math.random()*70+8)+'%';
+    el.style.fontSize = (14+Math.random()*16)+'px';
+    el.style.animationDelay = (Math.random()*0.6)+'s';
+    layer.appendChild(el);
+  }
+  setTimeout(()=>layer.remove(), 1900);
+}
+function launchMiniSparkle(){
+  /* 正解のたびに小さく光る「キラッ」演出（全問正解の大きな演出とは別） */
+  if(prefersReducedMotion()) return;
+  const layer = document.createElement('div');
+  layer.className = 'mini-sparkle-layer';
+  document.body.appendChild(layer);
+  for(let i=0;i<5;i++){
+    const el = document.createElement('span');
+    el.className = 'mini-sparkle-piece';
+    el.textContent = '✨';
+    el.style.left = (38+Math.random()*24)+'%';
+    el.style.top = (28+Math.random()*22)+'%';
+    el.style.fontSize = (13+Math.random()*9)+'px';
+    el.style.animationDelay = (Math.random()*0.15)+'s';
+    layer.appendChild(el);
+  }
+  setTimeout(()=>layer.remove(), 900);
+}
+
+
+/* ---------- POP演出（小学生向け） ---------- */
+let comboStreak = 0;
+const THEME_EMOJI = {1:['🍊','⭐','🌟'],2:['🍭','💖','⭐'],3:['🫧','💙','⭐'],4:['🍈','💚','⭐'],5:['🦄','💜','⭐']};
+function currentTheme(){ const m=(document.documentElement.className||'').match(/th(\d)/); return m?parseInt(m[1],10):1; }
+function applyTheme(n){
+  document.documentElement.className = 'th'+n;
+  document.querySelectorAll('.theme-chip').forEach(c=>c.classList.toggle('on', parseInt(c.dataset.t,10)===n));
+  try{ localStorage.setItem('meishiTheme', String(n)); }catch(e){}
+}
+function initTheme(){
+  let n = 1;
+  try{ const v = parseInt(localStorage.getItem('meishiTheme'),10); if(v>=1 && v<=5) n = v; }catch(e){}
+  applyTheme(n);
+  document.querySelectorAll('.theme-chip').forEach(c=>c.addEventListener('click',()=>applyTheme(parseInt(c.dataset.t,10))));
+}
+const PRAISE = ['せいかい！','いいね！','やったね！','すごい！','ナイス！','かんぺき！','てんさい！'];
+const CHEER = ['ドンマイ！','おしい！','つぎいこう！','だいじょうぶ！'];
+function popFeedback(ok, timedOut){
+  const old = document.querySelector('.fb-sticker'); if(old) old.remove();
+  const el = document.createElement('div');
+  el.className = 'fb-sticker ' + (ok?'ok':'ng');
+  if(ok){
+    el.textContent = comboStreak>=3 ? `${comboStreak}れんぞく！🔥` : '⭕ ' + PRAISE[Math.floor(Math.random()*PRAISE.length)];
+  } else {
+    el.textContent = (timedOut ? '⏰ じかんぎれ！' : '💦 ' + CHEER[Math.floor(Math.random()*CHEER.length)]);
+  }
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(), 1000);
+  const card = document.querySelector('#screen-quiz .card');
+  if(card){
+    card.classList.remove('bounce','shaky'); void card.offsetWidth;
+    card.classList.add(ok?'bounce':'shaky');
+    setTimeout(()=>card.classList.remove('bounce','shaky'), 500);
+  }
+}
+function burstFromCorrect(){
+  if(prefersReducedMotion()) return;
+  const btn = document.querySelector('.choice-btn.is-correct'); if(!btn) return;
+  const r = btn.getBoundingClientRect();
+  const cx = r.left + r.width/2, cy = r.top + r.height/2;
+  const set = THEME_EMOJI[currentTheme()];
+  for(let i=0;i<12;i++){
+    const p = document.createElement('span');
+    p.className = 'burst-piece';
+    p.textContent = set[i%set.length];
+    const ang = (Math.PI*2*i/12) + Math.random()*.4, dist = 70 + Math.random()*80;
+    p.style.left = cx+'px'; p.style.top = cy+'px';
+    p.style.setProperty('--dx', Math.cos(ang)*dist+'px');
+    p.style.setProperty('--dy', Math.sin(ang)*dist+'px');
+    p.style.setProperty('--rot', (Math.random()*360-180)+'deg');
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(), 900);
+  }
+}
+function launchFruits(){
+  if(prefersReducedMotion()) return;
+  const layer = document.createElement('div');
+  layer.className = 'sakura-layer';
+  document.body.appendChild(layer);
+  const fr = ['🍎','🍊','🍋','🍇','🍓','🍌','🍉','🍑','🍒','🥝','🍍','🍐','🍈','🍅','🥕','🍆'];
+  for(let i=0;i<80;i++){
+    const el = document.createElement('span');
+    el.className = 'petal-emoji';
+    el.textContent = fr[Math.floor(Math.random()*fr.length)];
+    el.style.fontSize = (24+Math.random()*20)+'px';
+    el.style.left = (Math.random()*96)+'%';
+    el.style.setProperty('--sw', (20+Math.random()*40)+'px');
+    el.style.animationDuration = (3+Math.random()*2.5)+'s';
+    el.style.animationDelay = (Math.random()*2)+'s';
+    layer.appendChild(el);
+  }
+  setTimeout(()=>layer.remove(), 8000);
+}
+const SPEAK_MAP = {'TV':'T V','DVD':'D V D','CD':'C D','P.E.':'P E','Mr.':'Mister','Ms.':'Ms','Mrs.':'Missus','e-mail':'email','T-shirt':'T shirt'};
+function speakWord(text){
+  try{
+    if(!('speechSynthesis' in window) || !text) return;
+    const t = (SPEAK_MAP[text] || text).replace(/[～…]/g,' ').replace('year(s)','years');
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = 'en-US'; u.rate = 0.85;
+    const v = (window.speechSynthesis.getVoices()||[]).find(v=>/^en[-_]US/i.test(v.lang));
+    if(v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+function showScreen(name){
+  currentScreen = name;
+  $('screen-setup').hidden = name!=='setup';
+  $('screen-quiz').hidden = name!=='quiz';
+  $('screen-result').hidden = name!=='result';
+  $('screen-report').hidden = name!=='report';
+  $('screen-weak').hidden = name!=='weak';
+  window.scrollTo(0,0);
+}
+
+/* ---------- today's report (per-device, stored only in this browser) ---------- */
+function pad2(n){ return n<10 ? '0'+n : ''+n; }
+function dateStrOf(d){ return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
+function timeStrOf(d){ return pad2(d.getHours())+':'+pad2(d.getMinutes()); }
+function formatDateLabel(dateStr){
+  const parts = dateStr.split('-').map(Number);
+  const d = new Date(parts[0], parts[1]-1, parts[2]);
+  const days = ['日','月','火','水','木','金','土'];
+  return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日（${days[d.getDay()]}）`;
+}
+function loadHistory(){
+  try{
+    const raw = localStorage.getItem('meishiQuizHistory');
+    return raw ? JSON.parse(raw) : [];
+  }catch(e){ return []; }
+}
+function saveHistoryRecord(rec){
+  try{
+    const arr = loadHistory();
+    arr.push(rec);
+    localStorage.setItem('meishiQuizHistory', JSON.stringify(arr.slice(-200)));
+  }catch(e){}
+}
+function renderReport(){
+  const today = dateStrOf(new Date());
+  $('reportDateLabel').textContent = formatDateLabel(today);
+
+  const todays = loadHistory().filter(r=>r.dateStr===today).sort((a,b)=>a.id-b.id);
+  const summaryEl = $('reportSummary');
+  const listEl = $('reportList');
+  summaryEl.innerHTML = '';
+  listEl.innerHTML = '';
+
+  if(todays.length===0){
+    const p = document.createElement('p');
+    p.className = 'report-empty';
+    p.textContent = '本日はまだテストを行っていません。';
+    listEl.appendChild(p);
+    return;
+  }
+
+  const totalQ = todays.reduce((s,r)=>s+r.total,0);
+  const totalCorrect = todays.reduce((s,r)=>s+r.correct,0);
+  const avgScore = Math.round(todays.reduce((s,r)=>s+r.score,0)/todays.length);
+
+  const grid = document.createElement('div');
+  grid.className = 'report-summary-grid';
+  grid.innerHTML =
+    `<div class="report-stat"><span class="report-stat-num">${todays.length}</span><span class="report-stat-label">回実施</span></div>` +
+    `<div class="report-stat"><span class="report-stat-num">${avgScore}</span><span class="report-stat-label">平均点(100点満点)</span></div>` +
+    `<div class="report-stat"><span class="report-stat-num">${totalCorrect}/${totalQ}</span><span class="report-stat-label">正解/出題(のべ)</span></div>`;
+  summaryEl.appendChild(grid);
+
+  const table = document.createElement('table');
+  table.className = 'report-table';
+  table.innerHTML = '<thead><tr><th>時刻</th><th>範囲</th><th>モード</th><th>点数</th></tr></thead>';
+  const tbody = document.createElement('tbody');
+  todays.forEach(r=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      `<td>${r.timeStr}</td><td></td><td>${modeLabel(r.answerMode || (r.timedMode ? 'timed5' : 'normal'))}</td>` +
+      `<td class="report-score">${r.score}点</td>`;
+    tr.children[1].textContent = r.rangeLabel;
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  listEl.appendChild(table);
+}
+
+const CIRC = ['','①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩','⑪','⑫','⑬','⑭','⑮','⑯','⑰','⑱','⑲','⑳','㉑','㉒','㉓','㉔','㉕','㉖','㉗','㉘','㉙','㉚','㉛','㉜','㉝','㉞','㉟','㊱','㊲','㊳','㊴','㊵','㊶','㊷','㊸','㊹','㊺','㊻','㊼','㊽','会①','会②','会③','会④','会⑤'];
+const CH_NAMES = {1:'家の中１',2:'家の中２',3:'家の中３',4:'家の中４',5:'町の中１',6:'町の中２',7:'町の中３',8:'家族・人１',9:'家族・人２',10:'職業',11:'食べ物１',12:'食べ物２',13:'食べ物３',14:'休日・行事１',15:'休日・行事２',16:'学校１',17:'学校２',18:'体',19:'身につけるもの',20:'色',21:'スポーツ',22:'生き物',23:'単位・季節',24:'国・都市・言語',25:'時',26:'日付１',27:'日付２',28:'数１',29:'数２',30:'代名詞１',31:'代名詞２・冠詞',32:'動詞１',33:'動詞２・助動詞',34:'動詞３',35:'動詞４',36:'動詞５',37:'動詞６',38:'天候・体調など',39:'体調・大きさなど',40:'量・その他',41:'状態など',42:'場所・頻度・時間',43:'その他',44:'前置詞',45:'接続詞・疑問詞',46:'熟語（動詞の働き）１',47:'熟語（動詞の働き）２',48:'その他の熟語',49:'会話表現１',50:'会話表現２',51:'会話表現３',52:'会話表現４',53:'会話表現５'};
+/* 章ごとの終わりの番号（1〜27章は12語ずつ。会話表現は 1000+場面番号*10+(1か2) の番号） */
+const CH_ENDS = [12,24,36,48,60,72,84,96,108,120,132,144,156,168,180,192,204,216,228,240,252,264,276,288,300,312,324,354,367,394,402,414,426,438,450,462,474,486,498,510,522,534,546,558,570,580,590,600,1082,1162,1242,1322,1402];
+const NUM_CH = CH_ENDS.length;
+function noText(n){ return n>=1000 ? '会話'+String(Math.floor((n-1000)/10)).padStart(2,'0')+(n%10===1?'-1':'-2') : String(n); }
+function chStart(c){ return c===1 ? FIRST_NO : CH_ENDS[c-2]+1; }
+function chEnd(c){ return CH_ENDS[c-1]; }
+function chapterOf(no){ for(let c=1;c<=NUM_CH;c++){ if(no<=CH_ENDS[c-1]) return c; } return NUM_CH; }
+function buildRangesForChunk(chunk){
+  const total = TOTAL_WORDS-FIRST_NO+1;
+  if(chunk==='all'){
+    return [{start:FIRST_NO,end:TOTAL_WORDS,label:`${FIRST_NO}〜${TOTAL_WORDS}番（${total}語・単語すべて）`,count:total}];
+  }
+  const sets = parseInt(chunk,10)/12;
+  const ranges = [];
+  for(let c=1; c<=NUM_CH; c++){
+    const c1 = Math.max(1, c-sets+1);
+    const start = chStart(c1), end = chEnd(c);
+    const label = c1===c ? `${CIRC[c]} ${CH_NAMES[c]}` : `${CIRC[c1]}〜${CIRC[c]} ${CH_NAMES[c]}まで`;
+    const cnt = WORDS.filter(w=>w.no>=start&&w.no<=end).length;
+    ranges.push({start,end,label,count:cnt});
+  }
+  return ranges;
+}
+
+/* Custom range (開始番号/終了番号) is typed in directly as numbers rather
+   than picked from a 2300-entry dropdown. The last values typed are
+   remembered in this browser's localStorage so they're pre-filled again
+   next time the custom range is used. */
+const CUSTOM_RANGE_KEY = 'meishiCustomRange';
+let customRangeInited = false;
+
+function loadCustomRange(){
+  try{
+    const raw = localStorage.getItem(CUSTOM_RANGE_KEY);
+    if(!raw) return null;
+    const obj = JSON.parse(raw);
+    if(obj && Number.isFinite(obj.start) && Number.isFinite(obj.end)) return obj;
+  }catch(e){}
+  return null;
+}
+function saveCustomRange(start, end){
+  try{ localStorage.setItem(CUSTOM_RANGE_KEY, JSON.stringify({start, end})); }catch(e){}
+}
+function clearCustomRangeStore(){
+  try{ localStorage.removeItem(CUSTOM_RANGE_KEY); }catch(e){}
+}
+function persistCustomRangeIfValid(){
+  const s = parseInt($('customStart').value, 10);
+  const e = parseInt($('customEnd').value, 10);
+  const rememberNote = $('customRangeRemember');
+  if(Number.isFinite(s) && Number.isFinite(e)){
+    saveCustomRange(s, e);
+    if(rememberNote) rememberNote.hidden = false;
+  }
+}
+
+function initCustomRangeInputs(){
+  const startInput = $('customStart');
+  const endInput = $('customEnd');
+  startInput.min = FIRST_NO; startInput.max = TOTAL_WORDS;
+  endInput.min = FIRST_NO; endInput.max = TOTAL_WORDS;
+  if(customRangeInited) return;
+  const saved = loadCustomRange();
+  const rememberNote = $('customRangeRemember');
+  if(saved){
+    startInput.value = saved.start;
+    endInput.value = saved.end;
+    if(rememberNote) rememberNote.hidden = false;
+  } else {
+    startInput.value = FIRST_NO;
+    endInput.value = TOTAL_WORDS;
+    if(rememberNote) rememberNote.hidden = true;
+  }
+  customRangeInited = true;
+}
+
+function populateRangeSelect(chunk){
+  const sel = $('rangeSelect');
+  const customRow = $('customRangeRow');
+  if(chunk === 'custom'){
+    sel.hidden = true;
+    customRow.hidden = false;
+    initCustomRangeInputs();
+    currentRanges = [];
+    renderRangeChips();
+    return;
+  }
+  sel.hidden = false;
+  customRow.hidden = true;
+  currentRanges = buildRangesForChunk(chunk);
+  sel.innerHTML = '';
+  currentRanges.forEach((r,i)=>{
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = r.label;
+    sel.appendChild(opt);
+  });
+  sel.disabled = (chunk === 'all');
+  renderRangeChips();
+}
+
+function spanText(r){
+  const pool=WORDS.filter(w=>w.no>=r.start&&w.no<=r.end);
+  if(!pool.length) return '';
+  const a=pool[0].no,b=pool[pool.length-1].no;
+  if(a>=1000) return `会話${String(Math.floor((a-1000)/10)).padStart(2,'0')}〜${String(Math.floor((b-1000)/10)).padStart(2,'0')}・${pool.length}文`;
+  if(b>=1000) return `${a}番〜会話${String(Math.floor((b-1000)/10)).padStart(2,'0')}・${pool.length}問`;
+  return `${a}〜${b}番・${pool.length}語`;
+}
+function renderRangeChips(){
+  const box=$('rangeChips'), nm=$('rangeName'); if(!box) return;
+  const chunkEl=document.querySelector('input[name="chunk"]:checked');
+  const chunk=chunkEl?chunkEl.value:'12';
+  box.innerHTML='';
+  if(chunk==='custom'){ box.hidden=true; nm.hidden=true; return; }
+  nm.hidden=false;
+  const sel=$('rangeSelect'); const cur=parseInt(sel.value||0,10);
+  const span = chunk==='all' ? 0 : parseInt(chunk,10)/12;
+  if(chunk==='all'||currentRanges.length<2){ box.hidden=true; }
+  else{
+    box.hidden=false; box.className='range-chips';
+    currentRanges.forEach((r,i)=>{
+      const b=document.createElement('button'); b.type='button';
+      b.textContent = String(i+1);
+      if(i<=cur && i>cur-span) b.className='on';
+      b.addEventListener('click',()=>{ sel.value=String(i); sel.dispatchEvent(new Event('change')); });
+      box.appendChild(b);
+    });
+  }
+  const r=currentRanges[cur]||currentRanges[0];
+  if(r) nm.innerHTML = chunk==='all' ? r.label : `${r.label}<small>${spanText(r)}</small>`;
+}
+
+function getSelectedPool(){
+  const chunkEl = document.querySelector('input[name="chunk"]:checked');
+  if(chunkEl && chunkEl.value === 'custom'){
+    let rawStart = parseInt($('customStart').value, 10);
+    let rawEnd = parseInt($('customEnd').value, 10);
+    if(!Number.isFinite(rawStart)) rawStart = FIRST_NO;
+    if(!Number.isFinite(rawEnd)) rawEnd = TOTAL_WORDS;
+    rawStart = Math.min(Math.max(rawStart,FIRST_NO), TOTAL_WORDS);
+    rawEnd = Math.min(Math.max(rawEnd,FIRST_NO), TOTAL_WORDS);
+    const start = Math.min(rawStart, rawEnd);
+    const end = Math.max(rawStart, rawEnd);
+    const range = {start, end, label:`${start}〜${end}番（${end-start+1}語・カスタム）`, count:end-start+1};
+    const pool = WORDS.filter(w => w.no>=start && w.no<=end);
+    return {pool, range};
+  }
+  const idx = parseInt($('rangeSelect').value || 0, 10);
+  const range = currentRanges[idx] || currentRanges[0];
+  const pool = WORDS.filter(w => w.no>=range.start && w.no<=range.end);
+  return {pool, range};
+}
+
+function updateSelectionSummary(){
+  updateWeakCountBadge();
+  const {pool, range} = getSelectedPool();
+  const reqCount = parseInt(document.querySelector('input[name="count"]:checked').value, 10);
+  const effective = Math.min(reqCount, pool.length);
+  $('summaryText').innerHTML = `選択中: <strong>${range.label}</strong>`;
+  const cap = $('capNote');
+  if(effective < reqCount){
+    cap.hidden = false;
+    cap.textContent = `※選択範囲の単語数（${pool.length}語）が出題数（${reqCount}問）より少ないため、${effective}問になります。`;
+  } else {
+    cap.hidden = true;
+  }
+  renderGauges();
+}
+
+/* ---------- 仕上がり度ゲージ (per-word 7秒/3秒 clear tracking, persisted to this browser's localStorage) ----------
+   A word is marked "7秒クリア" once it has been answered correctly twice in a
+   row while in 7秒モード, and "3秒クリア" the same way for 3秒モード. The
+   streak counter resets to 0 on a wrong answer (or a timeout) in that mode,
+   but once a word is cleared it stays cleared even if missed again later —
+   it is a one-time badge, not a current-status flag. The 100語ごとのゲージ
+   on the setup screen reads this store to show how many words in each
+   100-word block have been cleared at each speed. */
+const CLEAR_STORE_KEY = 'meishiClearProgress';
+const CLEAR_STREAK_GOAL = 2;
+const GAUGE_BLOCK_SIZE = 60;
+function loadClearStore(){
+  try{
+    const raw = localStorage.getItem(CLEAR_STORE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  }catch(e){ return {}; }
+}
+function saveClearStore(store){
+  try{ localStorage.setItem(CLEAR_STORE_KEY, JSON.stringify(store)); }catch(e){}
+}
+function recordClearProgress(word, mode, isCorrect){
+  if(mode!=='timed10' && mode!=='timed5') return;
+  const streakKey = mode==='timed10' ? 's7' : 's3';
+  const clearKey = mode==='timed10' ? 'c7' : 'c3';
+  const store = loadClearStore();
+  const key = String(word.no);
+  if(!store[key]) store[key] = {s7:0, c7:false, s3:0, c3:false};
+  const rec = store[key];
+  if(isCorrect){
+    rec[streakKey] = (rec[streakKey]||0) + 1;
+    if(rec[streakKey] >= CLEAR_STREAK_GOAL) rec[clearKey] = true;
+  } else {
+    rec[streakKey] = 0;
+  }
+  saveClearStore(store);
+}
+function renderGauges(){
+  const area = $('gaugeList');
+  if(!area) return;
+  const store = loadClearStore();
+  area.innerHTML = '';
+  for(let start=FIRST_NO; start<=TOTAL_WORDS; start+=GAUGE_BLOCK_SIZE){
+    const end = Math.min(start+GAUGE_BLOCK_SIZE-1, TOTAL_WORDS);
+    const blockSize = end-start+1;
+    let c7n = 0, c3n = 0;
+    for(let no=start; no<=end; no++){
+      const rec = store[String(no)];
+      if(rec){
+        if(rec.c7) c7n++;
+        if(rec.c3) c3n++;
+      }
+    }
+    const pct7 = Math.round((c7n/blockSize)*100);
+    const pct3 = Math.round((c3n/blockSize)*100);
+    const row = document.createElement('div');
+    row.className = 'gauge-row';
+    row.innerHTML =
+      `<span class="gauge-range-label">${start}〜${end}</span>`+
+      `<div class="gauge-pair">`+
+        `<div class="gauge-item">`+
+          `<span class="gauge-item-label">10秒</span>`+
+          `<div class="gauge-track"><div class="gauge-fill gauge-fill-7" style="width:${pct7}%"></div></div>`+
+          `<span class="gauge-item-count">${c7n}/${blockSize}</span>`+
+        `</div>`+
+        `<div class="gauge-item">`+
+          `<span class="gauge-item-label">5秒</span>`+
+          `<div class="gauge-track"><div class="gauge-fill gauge-fill-3" style="width:${pct3}%"></div></div>`+
+          `<span class="gauge-item-count">${c3n}/${blockSize}</span>`+
+        `</div>`+
+      `</div>`;
+    area.appendChild(row);
+  }
+}
+
+function pickBalancedPosition(){
+  const min = Math.min(...positionCounts);
+  const candidates = positionCounts.map((v,i)=>i).filter(i=>positionCounts[i]===min);
+  const choice = candidates[Math.floor(Math.random()*candidates.length)];
+  positionCounts[choice]++;
+  return choice;
+}
+
+function getDistractors(word, count){
+  // This word list tags each entry with its part(s) of speech ([自]/[他]/
+  // [名]/[形]/[副]/[前]/[接]/[助], parsed into word.pos). A wrong option
+  // that shares a POS with the target reads as more plausible than one
+  // that doesn't (a noun target gets noun distractors, not stray verbs),
+  // so that pool is tried first; within it (and as a fallback over the
+  // full list) distractors are further ranked by Japanese-meaning-text
+  // similarity, same as before. A touch of randomness keeps repeated
+  // attempts from always showing the identical five options.
+  const out = [];
+  const seen = new Set([word.m]);
+  const toks = m => m.replace(/\[[^\]]*\]/g,'').replace(/（[^）]*）/g,'').split(/[，／]/).map(x=>x.trim()).filter(Boolean);
+  const myToks = new Set(toks(word.m));
+  const myLow = word.w.toLowerCase();
+  const conflicts = w => w.w.toLowerCase()===myLow || toks(w.m).some(t=>myToks.has(t));
+
+  function fillFrom(pool){
+    if(out.length>=count || pool.length===0) return;
+    const scored = pool.map(w => ({ w, s: meaningSimilarity(word.m, w.m) + Math.random()*0.75 }));
+    scored.sort((a,b) => b.s - a.s);
+    const need = count - out.length;
+    const topPool = shuffle(scored.slice(0, Math.max(need*4, 24)).map(x=>x.w));
+    for(const w of topPool){
+      if(out.length>=count) break;
+      if(seen.has(w.m) || conflicts(w)) continue;
+      seen.add(w.m);
+      out.push(w.m);
+    }
+  }
+
+  if(word.pos && word.pos.length){
+    const samePos = WORDS.filter(w => w.no!==word.no && w.m!==word.m && w.pos && w.pos.some(p=>word.pos.includes(p)));
+    fillFrom(samePos);
+  }
+  if(out.length<count){
+    fillFrom(WORDS.filter(w=>w.no!==word.no && w.m!==word.m));
+  }
+  // final fallback: any remaining word in the full list, in case every
+  // pool above was too small (near-duplicate meanings, etc.) to fill
+  // every slot
+  if(out.length<count){
+    for(const w of shuffle(WORDS.filter(w=>w.no!==word.no))){
+      if(out.length>=count) break;
+      if(seen.has(w.m) || conflicts(w)) continue;
+      seen.add(w.m); out.push(w.m);
+    }
+  }
+  return out;
+}
+
+function buildOptions(word){
+  const distractors = getDistractors(word, NUM_CHOICES-1);
+  const correctPos = pickBalancedPosition();
+  const options = new Array(NUM_CHOICES);
+  options[correctPos] = word.m;
+  let di = 0;
+  for(let i=0;i<NUM_CHOICES;i++){
+    if(i!==correctPos){ options[i] = distractors[di++]; }
+  }
+  return {options, correctPos};
+}
+
+function startQuiz(){
+  isWeakMode = false;
+  getAudioCtx(); // warm up audio on a user gesture so later auto sounds can play
+  const {pool, range} = getSelectedPool();
+  const reqCount = parseInt(document.querySelector('input[name="count"]:checked').value, 10);
+  const effective = Math.min(reqCount, pool.length);
+  quizQueue = shuffle(pool.slice()).slice(0, effective);
+  currentIndex = 0;
+  correctCount = 0;
+  wrongCount = 0;
+  mistakes = {};
+  scheduledRepeat = new Set();
+  positionCounts = new Array(NUM_CHOICES).fill(0);
+  selectedRangeInfo = range;
+  requestedCount = reqCount;
+  answerMode = document.querySelector('input[name="mode"]:checked').value;
+  timedMode = answerMode !== 'normal';
+  timeLimitMs = TIME_LIMITS[answerMode] || 3000;
+  showScreen('quiz');
+  renderQuestion();
+}
+
+function updateStatsDisplay(){
+  $('okCount').textContent = `正解 ${correctCount}`;
+  $('ngCount').textContent = `不正解 ${wrongCount}`;
+}
+
+function stopTimer(){
+  if(timerInterval){ clearInterval(timerInterval); timerInterval = null; }
+}
+function updateTimerUI(){
+  const pct = Math.max(0, (timeRemaining/timeLimitMs)*100);
+  $('timerFill').style.width = pct+'%';
+  $('timerNum').textContent = Math.max(0, Math.ceil(timeRemaining/1000));
+}
+function startTimer(){
+  stopTimer();
+  timeRemaining = timeLimitMs;
+  updateTimerUI();
+  timerInterval = setInterval(()=>{
+    timeRemaining -= 100;
+    if(timeRemaining<=0){
+      timeRemaining = 0;
+      updateTimerUI();
+      stopTimer();
+      handleTimeout();
+    } else {
+      updateTimerUI();
+    }
+  }, 100);
+}
+
+function renderQuestion(){
+  if(currentIndex===0) comboStreak = 0;
+  answered = false;
+  const word = quizQueue[currentIndex];
+  currentOptions = buildOptions(word);
+
+  $('qNumber').textContent = `第${currentIndex+1}問`;
+  updateStatsDisplay();
+  $('wordNo').textContent = word.no>=1000 ? noText(word.no) : `No.${word.no}`;
+  $('wordText').classList.toggle('long', word.w.length>14);
+  document.querySelector('.word-prompt').textContent = word.no>=1000 ? 'この英文の意味を選んでください' : 'この単語の意味を選んでください';
+  $('wordText').textContent = word.w;
+
+  const pct = Math.round((currentIndex/quizQueue.length)*100);
+  $('progressBar').style.width = pct+'%';
+
+  const container = $('optionsContainer');
+  container.innerHTML = '';
+  currentOptions.options.forEach((text, i)=>{
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'choice-btn';
+    btn.dataset.index = i;
+    const numSpan = document.createElement('span');
+    numSpan.className = 'choice-num';
+    numSpan.textContent = CIRCLED[i];
+    const textSpan = document.createElement('span');
+    textSpan.className = 'choice-text';
+    textSpan.textContent = formatMeaning(text);
+    btn.appendChild(numSpan);
+    btn.appendChild(textSpan);
+    btn.addEventListener('click', ()=> selectAnswer(i));
+    container.appendChild(btn);
+  });
+
+  $('nextBtn').hidden = true;
+  $('answerCallout').hidden = true;
+
+  if(timedMode){
+    $('timerWrap').hidden = false;
+    startTimer();
+  } else {
+    $('timerWrap').hidden = true;
+    stopTimer();
+  }
+}
+
+function injectRepeats(word){
+  for(let k=0;k<2;k++){
+    const lo = currentIndex+1;
+    const hi = quizQueue.length;
+    const insertAt = lo + Math.floor(Math.random()*(hi-lo+1));
+    quizQueue.splice(insertAt, 0, word);
+  }
+}
+
+function showCorrectAnswerCallout(){
+  const idx = currentOptions.correctPos;
+  $('calloutNum').textContent = CIRCLED[idx];
+  $('calloutText').textContent = formatMeaning(currentOptions.options[idx]);
+  $('answerCallout').hidden = false;
+}
+
+function finalizeAnswer(word, isCorrect, timedOut){
+  recordClearProgress(word, answerMode, isCorrect);
+  if(isCorrect){
+    correctCount++;
+    if(isWeakMode) weakSessionCorrectOnce.add(word.no);
+    playCorrectSound();
+    comboStreak++;
+    speakWord(word.w);
+    popFeedback(true);
+    burstFromCorrect();
+    updateStatsDisplay();
+    // correct answers always move on automatically, in every mode
+    setTimeout(nextQuestion, 800);
+    return;
+  }
+
+  wrongCount++;
+  comboStreak = 0;
+  popFeedback(false, timedOut);
+  recordWrongWord(word);
+  playWrongSound();
+  if(!mistakes[word.no]) mistakes[word.no] = {word, count:0};
+  mistakes[word.no].count++;
+  if(!scheduledRepeat.has(word.no)){
+    scheduledRepeat.add(word.no);
+    injectRepeats(word);
+  }
+  updateStatsDisplay();
+  showCorrectAnswerCallout();
+
+  showReadModal(word);
+}
+
+
+let readModalTimer = null;
+function showReadModal(word){
+  clearTimeout(readModalTimer);
+  readModalTimer = setTimeout(()=>{
+    if(currentScreen!=='quiz') return;
+    const box = $('readLines'); box.innerHTML='';
+    const mean = formatMeaning(word.m).replace(/\n/g,' ');
+    for(let i=0;i<3;i++){
+      const d=document.createElement('div'); d.className='read-line';
+      const a=document.createElement('span'); a.className='rw'+(word.w.length>14?' long':''); a.textContent=word.w;
+      const b=document.createElement('span'); b.className='rm'; b.textContent=mean;
+      d.append(a,b); d.addEventListener('click',()=>speakWord(word.w)); box.appendChild(d);
+    }
+    $('readModal').hidden = false;
+    speakWord(word.w);
+  }, 650);
+}
+function hideReadModal(){ clearTimeout(readModalTimer); $('readModal').hidden = true; }
+function leaveQuizToTop(){
+  stopTimer();
+  hideReadModal();
+  $('timerWrap').hidden = true;
+  showScreen('setup');
+  updateSelectionSummary();
+}
+
+function selectAnswer(idx){
+  if(answered) return;
+  answered = true;
+  stopTimer();
+  const word = quizQueue[currentIndex];
+  const correct = idx===currentOptions.correctPos;
+
+  document.querySelectorAll('.choice-btn').forEach(btn=>{
+    btn.disabled = true;
+    const bi = parseInt(btn.dataset.index, 10);
+    if(bi===currentOptions.correctPos) btn.classList.add('is-correct');
+    if(bi===idx && !correct) btn.classList.add('is-wrong');
+  });
+
+  finalizeAnswer(word, correct);
+}
+
+function handleTimeout(){
+  if(answered) return;
+  answered = true;
+  const word = quizQueue[currentIndex];
+
+  document.querySelectorAll('.choice-btn').forEach(btn=>{
+    btn.disabled = true;
+    const bi = parseInt(btn.dataset.index, 10);
+    if(bi===currentOptions.correctPos) btn.classList.add('is-correct');
+  });
+
+  finalizeAnswer(word, false, true);
+}
+
+function nextQuestion(){
+  if(currentScreen!=='quiz') return;
+  currentIndex++;
+  const pct = Math.round((currentIndex/quizQueue.length)*100);
+  $('progressBar').style.width = pct+'%';
+  if(currentIndex >= quizQueue.length){
+    finishQuiz();
+  } else {
+    renderQuestion();
+  }
+}
+
+function finishQuiz(){
+  stopTimer();
+  $('timerWrap').hidden = true;
+  const graduated = isWeakMode ? applyWeakSessionResults() : [];
+  showScreen('result');
+  renderResult(graduated);
+}
+
+function renderResult(graduated){
+  graduated = graduated || [];
+  const totalAsked = correctCount + wrongCount;
+  const score = totalAsked ? Math.round((correctCount/totalAsked)*100) : 0;
+  $('scorePct').textContent = score;
+  $('resultDetail').innerHTML =
+    `範囲: <strong>${selectedRangeInfo ? selectedRangeInfo.label : ''}</strong><br>` +
+    `解答モード: <strong>${modeLabel(answerMode)}</strong><br>` +
+    `正解 <strong>${correctCount}</strong> ／ 出題 <strong>${totalAsked}</strong>（のべ・復習分を含む）`;
+
+  const noteEl = $('weakGraduateNote');
+  if(noteEl){
+    if(isWeakMode && graduated.length){
+      noteEl.hidden = false;
+      noteEl.textContent = `🎉 ${graduated.length}語が合計${MASTERY_GOAL}セット正解となり、苦手リストから卒業しました：` +
+        graduated.map(w=>w.w).join('、');
+    } else {
+      noteEl.hidden = true;
+      noteEl.textContent = '';
+    }
+  }
+  updateWeakCountBadge();
+
+  const mistakeList = Object.values(mistakes).sort((a,b)=>a.word.no-b.word.no);
+
+  const now = new Date();
+  saveHistoryRecord({
+    id: now.getTime(),
+    dateStr: dateStrOf(now),
+    timeStr: timeStrOf(now),
+    rangeLabel: selectedRangeInfo ? selectedRangeInfo.label : '',
+    timedMode: timedMode,
+    answerMode: answerMode,
+    correct: correctCount,
+    total: totalAsked,
+    score: score,
+    mistakeCount: mistakeList.length
+  });
+  try{ if(window.InasatoLog){ InasatoLog.record({unit: selectedRangeInfo ? selectedRangeInfo.label : '', score: correctCount, total: totalAsked, detail: {mode: answerMode, timed: timedMode, weak: isWeakMode}}); } }catch(e){}
+
+  const area = $('mistakeArea');
+  area.innerHTML = '';
+
+  if(mistakeList.length===0){
+    const p = document.createElement('p');
+    p.className = 'all-clear';
+    p.textContent = '🎉 ぜんぶ せいかい！ 100てん まんてん！ 🎉';
+    area.appendChild(p);
+    launchFruits();
+    playPerfectFanfare();
+    return;
+  }
+
+  const cheer = document.createElement('p');
+  cheer.className = 'result-cheer';
+  cheer.textContent = score>=80 ? '✨ すごい！ あとすこしで ぜんぶ せいかい！' : score>=50 ? '👍 いいちょうし！ まちがえたところを おぼえよう！' : '💪 ここから のびるよ！ もういっかい ちょうせん！';
+  area.appendChild(cheer);
+
+  const heading = document.createElement('p');
+  heading.className = 'mistake-heading';
+  heading.textContent = `間違えた単語（${mistakeList.length}語）`;
+  area.appendChild(heading);
+
+  const wrap = document.createElement('div');
+  wrap.className = 'mistake-table-wrap';
+  const table = document.createElement('table');
+  table.className = 'mistake-table';
+  table.innerHTML =
+    '<thead><tr><th>番号</th><th>単語</th><th>意味</th><th>回数</th></tr></thead>';
+  const tbody = document.createElement('tbody');
+  mistakeList.forEach(m=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      `<td class="num">${m.word.no>=1000?noText(m.word.no):m.word.no}</td>` +
+      `<td class="word"></td>` +
+      `<td class="meaning"></td>` +
+      `<td class="count">${m.count}回</td>`;
+    tr.children[1].textContent = m.word.w;
+    tr.children[2].textContent = formatMeaning(m.word.m);
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  wrap.appendChild(table);
+  area.appendChild(wrap);
+}
+
+function wireEvents(){
+  document.querySelectorAll('input[name="chunk"]').forEach(el=>{
+    el.addEventListener('change', ()=>{
+      populateRangeSelect(el.value);
+      updateSelectionSummary();
+    });
+  });
+  $('rangeSelect').addEventListener('change', ()=>{ renderRangeChips(); updateSelectionSummary(); });
+  $('customStart').addEventListener('input', updateSelectionSummary);
+  $('customEnd').addEventListener('input', updateSelectionSummary);
+  $('customStart').addEventListener('change', persistCustomRangeIfValid);
+  $('customEnd').addEventListener('change', persistCustomRangeIfValid);
+  $('customClearBtn').addEventListener('click', ()=>{
+    $('customStart').value = '';
+    $('customEnd').value = '';
+    clearCustomRangeStore();
+    $('customRangeRemember').hidden = true;
+    updateSelectionSummary();
+    $('customStart').focus();
+  });
+  document.querySelectorAll('input[name="count"]').forEach(el=>{
+    el.addEventListener('change', updateSelectionSummary);
+  });
+  $('startBtn').addEventListener('click', startQuiz);
+  $('nextBtn').addEventListener('click', nextQuestion);
+  $('retryBtn').addEventListener('click', ()=>{ if(isWeakMode) startWeakTraining(); else startQuiz(); });
+  $('backBtn').addEventListener('click', ()=>{
+    if(isWeakMode){ showScreen('weak'); renderWeakScreen(); }
+    else { showScreen('setup'); updateSelectionSummary(); }
+  });
+  $('reportBtn').addEventListener('click', ()=>{ showScreen('report'); renderReport(); });
+  $('reportBackBtn').addEventListener('click', ()=>{ showScreen('setup'); updateSelectionSummary(); });
+
+  $('weakCtaBtn').addEventListener('click', ()=>{ showScreen('weak'); renderWeakScreen(); });
+  $('resultWeakBtn').addEventListener('click', ()=>{ showScreen('weak'); renderWeakScreen(); });
+  $('weakBackBtn').addEventListener('click', ()=>{ showScreen('setup'); updateSelectionSummary(); });
+  $('weakStartBtn').addEventListener('click', startWeakTraining);
+  document.querySelectorAll('input[name="weakSize"]').forEach(el=>{
+    el.addEventListener('change', renderWeakScreen);
+  });
+  $('weakExportBtn').addEventListener('click', exportWeakStore);
+  $('weakImportBtn').addEventListener('click', ()=>{ $('weakImportFile').click(); });
+  $('weakImportFile').addEventListener('change', (e)=>{
+    const file = e.target.files && e.target.files[0];
+    importWeakStoreFromFile(file);
+    e.target.value = '';
+  });
+}
+
+function getSnapshotData(){
+  return {
+    screen: currentScreen,
+    setup: {
+      chunk: document.querySelector('input[name="chunk"]:checked') ? document.querySelector('input[name="chunk"]:checked').value : '12',
+      rangeIdx: $('rangeSelect').value,
+      customStart: $('customStart').value,
+      customEnd: $('customEnd').value,
+      count: document.querySelector('input[name="count"]:checked') ? document.querySelector('input[name="count"]:checked').value : '20',
+      mode: document.querySelector('input[name="mode"]:checked') ? document.querySelector('input[name="mode"]:checked').value : 'timed10',
+    },
+    quiz: (currentScreen==='quiz' || currentScreen==='result') ? {
+      queueNos: quizQueue.map(w=>w.no),
+      currentIndex, correctCount, wrongCount,
+      mistakes: Object.fromEntries(Object.entries(mistakes).map(([k,v])=>[k, v.count])),
+      scheduledRepeat: Array.from(scheduledRepeat),
+      positionCounts: positionCounts.slice(),
+      requestedCount,
+      timedMode,
+      answerMode,
+      rangeLabel: selectedRangeInfo ? selectedRangeInfo.label : null,
+      isWeakMode,
+      weakSessionWordNos: weakSessionWordNos.slice(),
+      weakSessionCorrectOnce: Array.from(weakSessionCorrectOnce),
+    } : null
+  };
+}
+
+function restoreFromSnapshot(data){
+  if(!data || !data.setup){
+    showScreen('setup');
+    updateSelectionSummary();
+    return;
+  }
+  const chunkEl = document.querySelector(`input[name="chunk"][value="${data.setup.chunk}"]`);
+  if(chunkEl) chunkEl.checked = true;
+  populateRangeSelect(chunkEl ? chunkEl.value : '12');
+  if(chunkEl && chunkEl.value === 'custom'){
+    if(data.setup.customStart) $('customStart').value = data.setup.customStart;
+    if(data.setup.customEnd) $('customEnd').value = data.setup.customEnd;
+  } else if(data.setup.rangeIdx!==undefined && currentRanges[parseInt(data.setup.rangeIdx,10)]){
+    $('rangeSelect').value = data.setup.rangeIdx;
+    renderRangeChips();
+  }
+  const countEl = document.querySelector(`input[name="count"][value="${data.setup.count}"]`);
+  if(countEl) countEl.checked = true;
+  const modeEl = document.querySelector(`input[name="mode"][value="${data.setup.mode}"]`);
+  if(modeEl) modeEl.checked = true;
+  updateSelectionSummary();
+
+  if((data.screen==='quiz' || data.screen==='result') && data.quiz && data.quiz.queueNos && data.quiz.queueNos.length){
+    quizQueue = data.quiz.queueNos.map(no => WORDS.find(w=>w.no===no)).filter(Boolean);
+    currentIndex = data.quiz.currentIndex || 0;
+    correctCount = data.quiz.correctCount || 0;
+    wrongCount = data.quiz.wrongCount || 0;
+    mistakes = {};
+    Object.entries(data.quiz.mistakes || {}).forEach(([no,count])=>{
+      const word = WORDS.find(w=>w.no===parseInt(no,10));
+      if(word) mistakes[no] = {word, count};
+    });
+    scheduledRepeat = new Set(data.quiz.scheduledRepeat || []);
+    positionCounts = data.quiz.positionCounts || new Array(NUM_CHOICES).fill(0);
+    requestedCount = data.quiz.requestedCount || 20;
+    answerMode = data.quiz.answerMode || (data.quiz.timedMode ? 'timed5' : 'normal');
+    timedMode = answerMode !== 'normal';
+    timeLimitMs = TIME_LIMITS[answerMode] || 3000;
+    selectedRangeInfo = data.quiz.rangeLabel ? {label:data.quiz.rangeLabel} : selectedRangeInfo;
+    isWeakMode = !!data.quiz.isWeakMode;
+    weakSessionWordNos = data.quiz.weakSessionWordNos || [];
+    weakSessionCorrectOnce = new Set(data.quiz.weakSessionCorrectOnce || []);
+
+    if(data.screen==='quiz' && currentIndex < quizQueue.length){
+      showScreen('quiz');
+      renderQuestion();
+    } else {
+      showScreen('result');
+      renderResult([]);
+    }
+  } else if(data.screen==='weak'){
+    showScreen('weak');
+    renderWeakScreen();
+  } else {
+    showScreen('setup');
+  }
+}
+
+function requestPersistentStorage(){
+  /* Best-effort: ask the browser not to evict this site's localStorage under
+     storage pressure. Supported by modern Safari/iOS and Chrome; a no-op
+     (silently ignored) everywhere else. */
+  try{
+    if(navigator.storage && navigator.storage.persist){
+      navigator.storage.persist().catch(()=>{});
+    }
+  }catch(e){}
+}
+function start(initialData){
+  $('quizTopBtn').addEventListener('click', leaveQuizToTop);
+  $('readDoneBtn').addEventListener('click', ()=>{ hideReadModal(); nextQuestion(); });
+  const wt = $('wordText');
+  if(wt){ wt.addEventListener('click',()=>{ const w = quizQueue[currentIndex]; if(w) speakWord(w.w); }); }
+  requestPersistentStorage();
+  populateRangeSelect(document.querySelector('input[name="chunk"]:checked').value);
+  wireEvents();
+  try{
+    if(initialData && Object.keys(initialData).length){
+      restoreFromSnapshot(initialData);
+    } else {
+      showScreen('setup');
+      updateSelectionSummary();
+    }
+  } catch(e){
+    showScreen('setup');
+    updateSelectionSummary();
+  }
+  try{ window.claude?.hot?.snapshot?.(getSnapshotData); }catch(e){}
+}
+
+try{
+  if(window.claude?.hot?.ready){
+    window.claude.hot.ready(start);
+  } else {
+    start(window.claude?.hot?.data ?? {});
+  }
+}catch(e){
+  start({});
+}
+</script>
+
+</body></html>
