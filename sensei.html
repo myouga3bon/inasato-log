@@ -83,6 +83,11 @@
   .top-miss b{color:var(--red);}
   .top-miss ol{margin:6px 0 0; padding-left:22px;}
   .top-miss li{margin:3px 0;}
+  .mm li{display:grid; grid-template-columns:auto 1fr auto; gap:2px 10px; background:#fff; border:1.5px solid #F2C9C4; border-radius:10px; padding:8px 10px;}
+  .mm .c{grid-row:span 3; font-weight:900; color:var(--red); font-size:18px; min-width:2.6em; text-align:center;}
+  .mm .c small{display:block; font-size:11px; color:var(--sub); font-weight:700;}
+  .mm .q{white-space:pre-wrap; font-size:14px;} .mm .a{font-size:16px;} .mm .a::before{content:"答え："; color:var(--sub); font-size:12px;}
+  .mm .u{font-size:12px; color:var(--sub);} .mm .s{grid-row:span 3; align-self:start;}
   .empty{color:var(--sub); padding:24px; text-align:center;}
   .demo-note{background:#FFF3C4; border:2px solid #F2D16B; border-radius:12px; padding:8px 12px; font-size:14px; margin-bottom:12px; font-weight:700;}
   @media (max-width:640px){
@@ -155,6 +160,10 @@
       <button type="button" class="btn" id="loadBtn">読みこむ</button>
       <button type="button" class="btn sub" id="demoBtn">ダミーで見る</button>
     </div>
+    <div class="row" style="margin-bottom:10px"><span class="lbl">生徒コード</span>
+      <input type="text" id="codeQ" inputmode="numeric" maxlength="3" placeholder="例 301" style="width:120px">
+      <button type="button" class="btn sub" id="codeClr">全員にもどす</button>
+      <span class="info">3けた入れると、その生徒のまちがいをまとめて出します</span></div>
     <div class="row" style="margin-bottom:10px"><span class="lbl">期間</span><span id="days" class="row"></span></div>
     <div class="row" style="margin-bottom:10px"><span class="lbl">教科</span><span id="rsubs" class="row"></span></div>
     <div class="row"><span class="lbl">まとめ方</span><span id="views" class="row"></span></div>
@@ -2600,7 +2609,7 @@ renderSubs(); renderCats(); update(); renderList();
 /* ===== 仕上がりを見る ===== */
 const R = { days: {v: '1'}, subs: new Set(SUBJECTS.map(s => s.app)), view: {v: 'test'}, rows: null, demo: false, open: new Set() };
 $('pin').value = lsGet(K.pin, '');
-pills($('days'), [{v:'1', label:'今日'}, {v:'7', label:'7日'}, {v:'30', label:'30日'}], R.days, false, () => { if(R.demo) render(); else if(R.rows) load(); });
+pills($('days'), [{v:'1', label:'今日'}, {v:'7', label:'7日'}, {v:'30', label:'30日'}, {v:'120', label:'120日'}], R.days, false, () => { if(R.demo) render(); else if(R.rows) load(); });
 pills($('rsubs'), SUBJECTS.map(s => ({v: s.app, label: s.name})), R.subs, true, render);
 pills($('views'), [{v:'test', label:'テストごと'}, {v:'stu', label:'生徒ごと'}], R.view, false, render);
 
@@ -2626,6 +2635,13 @@ async function load(){
   }
 }
 $('loadBtn').addEventListener('click', load);
+$('codeQ').addEventListener('input', () => {
+  const c = normCode($('codeQ').value);
+  if(c.length === 3 && R.days.v === '1'){ R.days.v = '30'; $('days').querySelectorAll('.pill').forEach(x => x.classList.toggle('on', x.dataset.v === '30')); if(R.rows && !R.demo){ load(); return; } }
+  if(c.length === 3 && !R.rows && $('pin').value.trim()){ load(); return; }
+  if(c.length === 3 || c.length === 0) render();
+});
+$('codeClr').addEventListener('click', () => { $('codeQ').value = ''; render(); });
 $('pin').addEventListener('keydown', e => { if(e.key === 'Enter') load(); });
 
 function mmss(s){ s = +s || 0; return Math.floor(s/60) + ':' + p2(s % 60); }
@@ -2669,8 +2685,30 @@ function table(rows, showUnit, ncol){
 function filtered(){
   const since = R.demo ? Date.now() - (+R.days.v) * 86400000 : 0;
   const startOfToday = new Date(); startOfToday.setHours(0,0,0,0);
-  return (R.rows || []).filter(r => R.subs.has(r.app) && (R.days.v === '1' ? r.t >= startOfToday.getTime() : r.t >= since))
+  const cq = normCode($('codeQ').value);
+  return (R.rows || []).filter(r => R.subs.has(r.app) && (R.days.v === '1' ? r.t >= startOfToday.getTime() : r.t >= since) && (cq.length < 3 || r.code === cq))
     .sort((a, b) => b.t - a.t);
+}
+function normCode(v){ return String(v || '').replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/\D/g, '').slice(0, 3); }
+/* その生徒のまちがいまとめ（同じ問題は1つにまとめ、まちがえた回数の多い順） */
+function missSummary(code, rows){
+  const g = document.createElement('div'); g.className = 'grp';
+  const m = new Map();
+  rows.forEach(r => (r.d.wrong || []).forEach(w => {
+    const k = r.app + '|' + w.q + '|' + w.a;
+    const x = m.get(k) || { w, app: r.app, n: 0, last: 0 };
+    x.n++; x.last = Math.max(x.last, r.t); m.set(k, x);
+  }));
+  const list = [...m.values()].sort((a, b) => b.n - a.n || b.last - a.last);
+  const tests = rows.filter(r => r.d.kind !== '間違い直し');
+  const avg = tests.length ? Math.round(tests.reduce((s, r) => s + (r.total ? r.score / r.total : 0), 0) / tests.length * 100) : 0;
+  g.innerHTML = `<div class="grp-h"><span class="gt code">${esc(code)}</span><span class="gt">のまちがい</span>` +
+    `<span class="gs">テスト${tests.length}回　平均 ${avg}%　まちがえた問題 ${list.length}問</span></div>`;
+  const body = document.createElement('div'); body.style.padding = '10px 14px';
+  if(!list.length){ body.innerHTML = '<p class="info" style="margin:0">この期間・教科では、まちがえた問題の記録はありません。</p>'; }
+  else body.innerHTML = '<ul class="wl mm">' + list.map(x => `<li><span class="c">${x.n}<small>回</small></span><span class="q">${esc(x.w.q)}</span><span class="s"><span class="tag">${esc(subName(x.app))}</span></span><span class="a">${esc(x.w.a)}</span><span class="u">${esc(x.w.u)}　最後 ${hm(x.last)}</span></li>`).join('') + '</ul>';
+  g.appendChild(body);
+  return g;
 }
 function render(){
   const box = $('resBox'); box.innerHTML = '';
@@ -2678,6 +2716,8 @@ function render(){
   if(R.demo) box.insertAdjacentHTML('beforeend', '<div class="demo-note">ダミーの記録を表示しています（本物の記録ではありません）。</div>');
   const rows = filtered();
   if(!rows.length){ box.insertAdjacentHTML('beforeend', '<div class="empty">この期間の記録はまだありません。</div>'); return; }
+  const cq = normCode($('codeQ').value);
+  if(cq.length === 3) box.appendChild(missSummary(cq, rows));
   if(R.view.v === 'test'){
     const groups = new Map();
     rows.forEach(r => {
