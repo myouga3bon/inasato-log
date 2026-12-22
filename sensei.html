@@ -2686,7 +2686,7 @@ function filtered(){
   const since = R.demo ? Date.now() - (+R.days.v) * 86400000 : 0;
   const startOfToday = new Date(); startOfToday.setHours(0,0,0,0);
   const cq = normCode($('codeQ').value);
-  return (R.rows || []).filter(r => R.subs.has(r.app) && (R.days.v === '1' ? r.t >= startOfToday.getTime() : r.t >= since) && (cq.length < 3 || r.code === cq))
+  return (R.rows || []).filter(r => r.d.kind !== '覚えた' && R.subs.has(r.app) && (R.days.v === '1' ? r.t >= startOfToday.getTime() : r.t >= since) && (cq.length < 3 || r.code === cq))
     .sort((a, b) => b.t - a.t);
 }
 function normCode(v){ return String(v || '').replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/\D/g, '').slice(0, 3); }
